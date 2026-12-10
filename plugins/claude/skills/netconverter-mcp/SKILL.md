@@ -8,7 +8,7 @@ metadata:
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.8` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.11` (generated release identity).
 
 # NetConverter customer workflow
 
@@ -61,6 +61,8 @@ identifies that instructions artifact, not an installed skill, terminal or serve
   within the user's authorized scope.
 - Never raise view level, recover masked values, bypass a refusal or use a second
   credential to gain more access. Preserve returned opaque tokens exactly.
+  Use advertised `set_view_level` only for a requested lowering; explain the
+  returned binding scope and expiry, which can span conversations of one connector.
 - This workflow does not log in to devices or deploy output. Collection happens
   through the user's authorized local collectors. Device load, traffic validation,
   HA failover, rollback and change approval remain separate engineering work.
@@ -91,7 +93,9 @@ or approval. Mark unresolved facts and manual work instead of inventing support.
 2. When using NetConverter backend tools, call `get_account`; with the bridge,
    `account` also identifies the client,
    authentication and exposure level. Read current quotas, concurrency and tool
-   availability. A tool listed in a reference is not necessarily enabled here.
+   availability, `guided_migration.write_tools_enabled` and
+   `guided_migration.exact_revision_approval`. Tool presence alone does not make
+   portal approval mandatory. A tool listed in a reference is not necessarily enabled here.
 3. Compare the published support matrix with live capabilities and the operation
    catalog. A disagreement is a support-contract finding: disclose it and do not
    silently route to a different family or format. KB coverage is not API support.
@@ -142,8 +146,9 @@ If this entrypoint is absent, disclose the specific gap and offer an available
 Terminal upload or authenticated app workflow. Do not demand manual prescan before
 checking the connected entry tools, or count a fallback as a hosted upload pass.
 
-Use `wait_for_job` or `job_status` when exposed. Otherwise use bounded,
-paced `list_jobs` checks, respecting retry-after and account limits. Pending,
+The Terminal bridge may expose `wait_for_job` or `job_status`; these are not
+hosted MCP tools. On hosted MCP, or when those bridge helpers are absent, use
+bounded, paced `list_jobs` checks, respecting retry-after and account limits. Pending,
 queued and running are not failures. If the client has no real wait/timer
 mechanism, make one status read and return the pending receipt; resume it on a
 later turn. Reasoning time or alternating status tools is not a paced wait.
@@ -198,6 +203,10 @@ Do not relabel analysis as conversion or queue new work merely to obtain YAML.
    Planned, inapplicable or absent operations must not be offered as working ones.
    An implemented guidance operation still requires manual work. Preserve explicit
    selected, declined and undecided states; do not infer them from a clipped value.
+   An optional cleanup operation marked `applicable` is available, not selected
+   or a required unresolved choice. Leave it off unless the engineer selects it;
+   preserve default routes unless their removal is explicitly chosen. Determine
+   required decisions from the live contract and validation, not applicability alone.
    If guided support is unavailable, disclose that gap and offer the supported
    standard workflow; do not call the alternative a guided pass.
 4. The engineer chooses. When its discovered response contract fits the bounded
@@ -214,22 +223,32 @@ Do not relabel analysis as conversion or queue new work merely to obtain YAML.
    bounded read to reconcile, or pause for the supported editor if unavailable;
    do not silently overwrite or replay an old choice.
 6. Validate the persisted revision and resolve required decisions explicitly.
-   Where server review is enabled, use `request_submission_review` for that exact
-   revision, target and user-chosen acknowledgements. The human approves at the
-   returned review URL. Retrieve the verified receipt with `get_submission_approval`,
-   then call `submit_conversion` with that revision, `draft_id`, `approval_ref` and
-   a stable `idempotency_key`. One exact server approval does not require a second
-   bridge queue-confirmation prompt. A chat yes, pending review or local token is
-   not this receipt. Never omit receipt fields to bypass `approval_required`.
+   **Complete the supported workflow in MCP.** If live capabilities permit writes
+   and independent portal approval is not enabled, summarize the exact prescan,
+   revision, target, selected/declined choices and remaining warnings in chat.
+   Use the engineer's existing authorization if it covers that exact submission;
+   otherwise obtain their approval here. Call `submit_conversion` with the exact
+   revision and only advertised fields, including user-chosen acknowledgements.
+   Honor any native bridge confirmation; never fabricate its token or answer a
+   human confirmation yourself. Do not send the engineer to Studio merely because
+   guided choices or final submission need approval.
+   If account policy requires server review, use `request_submission_review` for
+   that exact revision, target and user-chosen acknowledgements. The human approves
+   at the returned review URL. Retrieve the verified receipt with
+   `get_submission_approval`, then submit with that revision, `draft_id`,
+   `approval_ref` and a stable `idempotency_key`. One exact server approval does not
+   require a second bridge queue prompt. Chat approval cannot replace this receipt.
 7. Wait for the new conversion. Inspect output and evidence for each selected
    operation's intended effect and each declined operation's absence. A saved
    decision or successful response alone does not establish that the emitter used it.
+   Deliver available verified artifacts and the evidence-based result in this chat;
+   mark unavailable artifacts and manual work explicitly.
 
-Read [guided decisions](references/guided-decisions.md) for exact paging, receipt
-expiry/conflicts, older schemas and validation limits. If the live server does
-not expose the review contract, use only its supported, authorized legacy flow;
-if approval is required but unavailable, stop submission and use the supported
-human review path or upgrade. Never downgrade an approved request to a legacy call.
+Read [guided decisions](references/guided-decisions.md) for policy selection,
+paging, receipt expiry/conflicts and validation limits. Missing policy fields are
+unknown, not permission. Recover capabilities on the same connection before
+choosing a flow. An `approval_required` refusal always takes the receipt-required
+path; never remove receipt fields or downgrade an existing review to get past it.
 
 ## Mapping an existing conversion
 
@@ -245,8 +264,13 @@ validate/apply limit or authorize splitting one change into multiple conversions
 
 ## Review the result
 
-Start with `get_job_brief`. For a conversion use `get_evidence` and its section
-index; for validation or optimization use `get_report` for **that job kind** and
+For "why does this need review / what do I fix first", use advertised
+`why_needs_review(job_id=...)` first. Preserve its ranked holds, remediation
+and evidence basis; follow its named `get_evidence` sections for detail. If it
+is unavailable, state that gap and use the brief/evidence fallback.
+For a general review, start with `get_job_brief`. For a conversion use
+`get_evidence` and its section index; for validation or optimization use
+`get_report` for **that job kind** and
 only the summary/sections supported by its schema. Distinguish a job's validation
 findings from decision-document validation; neither proves device acceptance.
 Do not request a converted target from a validation-only job.
@@ -275,12 +299,27 @@ than `full`; a partial digest or report cannot establish that missing findings d
 not exist. Use the advertised sections or artifact path to resolve omissions,
 or state exactly which conclusions remain unverified.
 
+For a cutover plan, use advertised `get_mop(job_id=...)`: report readiness and
+holds before procedural steps, preserve `not_covered` sections, and keep the
+procedure as engineering planning rather than deployment approval. For a batch
+source-versus-target flow question, use advertised `prove_flows` with an explicit
+job and 1–25 authorized flows. Preserve `same`, `different` and `untestable`
+results and model limits; this is not live traffic validation. These hosted
+capabilities are not necessarily exposed through the Terminal bridge. The
+[tool reference](references/tool-reference.md) also covers rule explanations,
+artifact metadata, run comparisons and explicitly authorized reruns.
+
 For emitted, converted or target interface questions, use
 `get_target_config(section="interface_details")` and inspect its provenance.
 `get_interface_summary` reads source interfaces; it has no `side` argument and
 cannot establish emitted mappings. Never label its source rows as target output.
 Use `get_target_config` for authorized bounded samples. On the bridge use `download`
-for emitted files and reports; retain the returned hashes. If it returns
+for emitted files and reports. Preserve an explicitly supplied `dest_dir` verbatim:
+relative paths resolve against the bridge's configured workspace, which may differ
+from the assistant's current directory. Confirm an ambiguous workspace binding
+through advertised discovery before writing, and verify returned paths stay within
+the authorized destination; see [file transfers](references/file-transfers.md).
+Retain the returned hashes. If it returns
 `complete=false`, report saved files separately from pending or failed artifacts.
 When advertised, resume a pending workbook by its exact `export_id` using the
 [file transfer guidance](references/file-transfers.md); do not rerun the migration
@@ -294,7 +333,9 @@ When authorized to inspect output, compare the selected effects with the emitted
 configuration, not just the decision document. Strict views can prevent that review;
 state the limitation instead of widening access.
 
-For diagrams use `get_diagram` with a small node limit and the requested side.
+For topology images use the supported NetConverter branded diagram artifacts:
+`get_diagram` with a small node limit and the requested side. Do not replace job
+images with an invented topology or a generic image generator.
 Hosted clients may support `include_image=true`; the bridge may expose
 `preview_diagram` for the returned descriptor. Never manufacture the descriptor
 or interpret a configured link as live reachability.

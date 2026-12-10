@@ -1,0 +1,4 @@
+interface:
+  display_name: "arubaos-to-aruba-cx"
+  short_description: "Guide a ArubaOS to Aruba CX migration"
+  default_prompt: "Use $arubaos-to-aruba-cx to help with my NetConverter migration."

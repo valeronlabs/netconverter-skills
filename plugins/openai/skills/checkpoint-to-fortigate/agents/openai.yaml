@@ -1,0 +1,4 @@
+interface:
+  display_name: "checkpoint-to-fortigate"
+  short_description: "Guide a Check Point to FortiGate migration"
+  default_prompt: "Use $checkpoint-to-fortigate to help with my NetConverter migration."

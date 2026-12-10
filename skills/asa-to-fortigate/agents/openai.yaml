@@ -1,0 +1,4 @@
+interface:
+  display_name: "asa-to-fortigate"
+  short_description: "Guide a Cisco ASA to Fortinet FortiGate migration"
+  default_prompt: "Use $asa-to-fortigate to help with my NetConverter migration."

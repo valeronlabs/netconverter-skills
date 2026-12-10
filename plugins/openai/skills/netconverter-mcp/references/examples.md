@@ -29,9 +29,9 @@ submit the file in the NetConverter web app first.
 > **User:** My conversion `tra_<your-job-id>` says NEEDS REVIEW. Why, and what do I fix first?
 
 Assistant:
-1. `select_job("tra_<your-job-id>")`.
-2. `get_evidence(job_id="tra_<your-job-id>")` → digest with check outcomes and a sections index.
-3. `get_evidence(job_id="tra_<your-job-id>", section=<first named section>)` for detail.
+1. When advertised, `why_needs_review(job_id="tra_<your-job-id>")` first → ranked holds, remediation and evidence pointers. No implicit selection is needed.
+2. Preserves the returned evidence basis, including any legacy text match.
+3. `get_evidence(job_id="tra_<your-job-id>", section=<section named by why_needs_review>)` for the relevant detail. If `why_needs_review` is unavailable, states that capability gap and uses `get_job_brief` plus the evidence index as the fallback.
 4. The bounded report sections for that job, using only arguments in its schema,
    for matching findings; downloads a full report only if requested.
 5. Answers with the findings in NetConverter's order, the remediation for the
@@ -109,3 +109,29 @@ then the same job with `export_kind="source-ncir"` and no YAML-only fields.
 It reports each filename, bytes and SHA-256 receipt. It does not read either file
 back into the model. Missing or unverifiable artifacts remain explicit failures;
 the assistant does not recreate them from a decision overview or mapped IR.
+
+
+## 8. A job-bound cutover procedure
+
+> **User:** Draft a MOP for conversion `tra_<your-job-id>`.
+
+Assistant checks the connected schema and calls hosted
+`get_mop(job_id="tra_<your-job-id>")` when advertised. It presents readiness
+and holds first, then the returned procedure and manual work. For BLOCKED it
+does not invent push, verify or rollback steps; for `not_covered` it leaves
+platform commands unresolved. It does not execute the procedure or treat the
+MOP as change approval. If the tool is absent from the bridge, it reports that
+gap and scopes any assistant-authored planning separately.
+
+## 9. A bounded source-versus-target flow check
+
+> **User:** For conversion `tra_<your-job-id>`, compare TCP/443 from
+> `192.0.2.10` to `198.51.100.20` on source and target.
+
+If hosted `prove_flows` is advertised and this content review is authorized,
+the assistant calls it with explicit `job_id` and
+`flows=[{"source_ip":"192.0.2.10","destination_ip":"198.51.100.20","protocol":"tcp","destination_port":443}]`.
+It reports each side's modeled verdict and any differences or untestable reason.
+A `same` result covers that flow and model only, not live reachability or all traffic.
+It does not invent `prove_flows` on a bridge that lacks it or raise a strict view
+to obtain the tool.

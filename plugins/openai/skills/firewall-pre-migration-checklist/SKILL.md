@@ -8,7 +8,7 @@ metadata:
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.8` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.11` (generated release identity).
 
 # Firewall pre-migration checklist
 

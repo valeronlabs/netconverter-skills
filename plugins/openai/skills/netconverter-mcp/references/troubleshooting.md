@@ -49,9 +49,19 @@ https://netconverter.ai/docs/troubleshooting.html.
   do not rerun the migration. Missing export identity or an ambiguous preparation
   outcome requires reconciliation before another prepare.
 
-- **Write or guided tools missing, or refused as disabled.** They are off for
-  the tenant, or the session is in a stricter view. Call `get_account` and
-  relay what it says. Offer the web app's Quick Convert or Conversion Studio.
+- **Write or guided tools missing, or refused as disabled.** Tool absence alone
+  does not establish a tenant denial. Discover the exact current tools and call
+  `get_account` (plus bridge `account` when available). Compare the write gate,
+  policy lookup status, view and approval capability. If account writes are enabled
+  but the client catalog is stale, refresh that connection's tools using its
+  supported control, then rediscover once. Retain the existing job and revision;
+  reconcile an uncertain write before retrying it. If ordinary submission is
+  supported and portal review is disabled, finish choices and approval in chat,
+  then continue through `submit_conversion`, results and downloads. If policy is
+  unavailable, report service recovery; do not invent a missing tenant grant.
+  Only an actual disabled/unsupported contract or unresolved compatibility gap
+  warrants the supported editor/upgrade alternative. Never widen a view, change
+  permissions, switch accounts or bypass a refusal to recover a capability.
 - **Upload needs confirmation, or was declined.** Obtain any missing user
   authorization covering that exact upload before retrying. Reuse an explicit
   authorization already given; never manufacture a token or answer a human

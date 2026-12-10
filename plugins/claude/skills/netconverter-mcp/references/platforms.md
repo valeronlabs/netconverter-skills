@@ -20,6 +20,7 @@ model, firmware release, supported feature set or effective inherited policy.
 | Junos switch | `juniper_junos_switch` (hierarchical) or `juniper_set_switch` | Switch only; SRX security configuration is excluded |
 | Aruba CX switch | `aruba_cx_switch` | Switch only; BGP support is partial |
 | ArubaOS switch | `aruba_os_switch` | Source only; do not confuse with CX |
+| Cisco NX-OS switch | Not a source | `cisco_nxos_switch`: target-only server preview from Junos switches; not device qualified |
 
 The published matrix distinguishes direct Cisco–Junos router support from switch
 paths through Aruba CX. Live capabilities can expose additional direct switch
@@ -27,10 +28,16 @@ paths and format-to-format paths. Do not hide these disagreements or claim that
 an exposed path has been qualified.
 
 ASA, Check Point and ArubaOS are not targets. Cross-device-type conversions,
-standalone FTD, Juniper SRX, Arista EOS and Cisco NX-OS are excluded. SCM is not
-a self-service target; refer the request to NetConverter support. Offer an
-applicable supported path only when it preserves the user's intended device role,
-or explain the manual alternative.
+standalone FTD, Juniper SRX and Arista EOS are excluded. Cisco NX-OS is a
+target-only server preview from `juniper_junos_switch` or `juniper_set_switch`
+to `cisco_nxos_switch`, when the connected client/server exposes that path.
+It is refused as a source and from other source families; do not relabel NX-OS
+as IOS-XE. Output is not device validated and is capped at NEEDS_REVIEW; preserve
+BLOCKED or any stricter hold. Exposed preview support does not establish platform
+or client qualification. KB lookup enums do not grant a conversion path.
+SCM is not a self-service target; refer the request to NetConverter support.
+Offer an applicable supported path only when it preserves the user's intended
+device role, or explain the manual alternative.
 
 EIGRP has no automatic equivalent; an exposed EIGRP-to-OSPF operation requires
 explicit choices and output review. Redundancy mechanisms, VPNs, security profiles,

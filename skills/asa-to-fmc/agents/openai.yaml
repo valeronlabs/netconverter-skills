@@ -1,0 +1,4 @@
+interface:
+  display_name: "asa-to-fmc"
+  short_description: "Guide a Cisco ASA to Cisco FMC migration"
+  default_prompt: "Use $asa-to-fmc to help with my NetConverter migration."

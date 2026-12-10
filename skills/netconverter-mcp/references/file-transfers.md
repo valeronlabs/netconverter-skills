@@ -64,6 +64,29 @@ path. A filename or vendor pair is insufficient duplicate evidence. Preserve an
 unknown outcome until reconciled; neither repeated confirmation nor re-upload
 proves the earlier job did not queue.
 
+## Bind every download to the authorized destination
+
+The bridge resolves relative `path` and `dest_dir` values against its configured
+workspace. The assistant's shell, editor or client working directory does not
+establish that workspace. Preserve an explicitly supplied `dest_dir` verbatim;
+do not strip a leading directory because it resembles the client working directory,
+or prepend a directory based on that assumption. For example, with a bridge rooted
+at `/workspace/clients` and a client working in `/workspace/clients/customer_demo`,
+`dest_dir="customer_demo/session/artifacts"` must keep `customer_demo/`.
+
+Before writing, establish that the destination resolves inside the user's allowed
+folder. If the workspace binding is unclear, use its advertised metadata or bounded
+`list_workspace_files` discovery when supported; a successful listing of `.` alone
+does not establish the absolute root. If the exposed contract cannot establish the
+binding, obtain the missing workspace/path fact before download. Do not broaden
+access or guess a shorter destination. Keep the same authorized destination for
+bundle, YAML/NCIR and workbook-resume calls.
+
+Check the returned file paths against that destination as well as retaining hashes.
+A successful transfer outside the authorized folder is a location failure, not
+successful delivery. Report the discrepancy and stop further downloads until the
+binding is resolved; do not open the misplaced files to diagnose it.
+
 ## Explicit decision YAML or source NCIR export
 
 Check that `download` advertises `export_kind` with the requested value. These

@@ -1,0 +1,4 @@
+interface:
+  display_name: "checkpoint-to-panos"
+  short_description: "Guide a Check Point to Palo Alto PAN-OS migration"
+  default_prompt: "Use $checkpoint-to-panos to help with my NetConverter migration."

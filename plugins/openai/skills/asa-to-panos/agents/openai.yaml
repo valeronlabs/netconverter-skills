@@ -1,0 +1,4 @@
+interface:
+  display_name: "asa-to-panos"
+  short_description: "Guide a Cisco ASA to Palo Alto PAN-OS migration"
+  default_prompt: "Use $asa-to-panos to help with my NetConverter migration."

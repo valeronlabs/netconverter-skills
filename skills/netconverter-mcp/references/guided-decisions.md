@@ -66,7 +66,18 @@ an offer; `execution` distinguishes automatic effects from guidance/manual actio
 Explain exclusions, risk and invalidated evidence. Use each row's `operation_id`
 as `operation` with schema-matching `parameters`.
 
-## Persist, validate, then request one exact human review
+Applicability is not selection or a submission requirement. For optional cleanup
+controls, `state="applicable"` means available but unselected: describe their effect
+as off unless explicitly selected, while preserving the returned state rather than
+inventing a stored `declined` entry. In particular, leave
+`cleanup.delete_default_routes` off and preserve default routes unless the engineer
+explicitly chooses removal. Do not propose cleanup or require a selection/decline
+write just to clear an applicable row. Identify required choices from the live
+operation contract and current validation; honor an actual `decision_required`
+refusal and any explicit required unresolved choice. An optional row alone is not
+such a refusal, and a clipped or missing value is not evidence that cleanup is off.
+
+## Persist, validate, then approve the exact submission
 
 After verifying the separate proposal and validation response contracts above,
 use `propose_operations` only for authorized choices with the current
@@ -78,6 +89,28 @@ that stored revision with `validate_decision_document`; this accepts a revision,
 not hypothetical changes or a base hash. Inspect `valid`, field/code errors and
 omission counts. Omitted validation details need the authenticated editor.
 Never claim complete validation from a truncated preview alone.
+
+Choose the submission path from current `get_account` capabilities and the
+connected schema, not the mere presence of review tools:
+
+- When `guided_migration.write_tools_enabled` is true and
+  `exact_revision_approval.enabled` and `receipt_lookup_enabled` are false,
+  the supported ordinary flow stays in MCP. Present the exact job, revision/hash,
+  target, decisions and warnings. Reuse actual user authorization covering this
+  submission or obtain it in chat, then call `submit_conversion(job_id, revision)`
+  with only the additional fields advertised and needed for that request. Do not
+  add receipt fields or an idempotency field merely to resemble the review flow;
+  some bridges treat any such field as a receipt-shaped request. A native client
+  confirmation remains the human's action. Continue waiting, evidence review and
+  supported downloads in MCP; do not hand off to Studio for ordinary approval.
+- When the account enables independent approval, a receipt exists for this work,
+  or the server returns `approval_required`, use the exact server review flow
+  below. Chat agreement cannot replace the receipt.
+- Missing/ambiguous capability fields, unavailable policy lookup, disabled writes
+  or strict-view refusals are not permission. Refresh the current connection's
+  advertised tools/account once and follow the returned reason. A false portal
+  capability is not a promise that submission will succeed: retain and honor any
+  server refusal. Never change identity, grants or disclosure to force completion.
 
 For the server review flow, first verify discovery includes both
 `request_submission_review` and `get_submission_approval`, and `submit_conversion`
@@ -102,8 +135,8 @@ submission. For an ambiguous response keep the original handles and key and
 reconcile the existing result; do not create a new review or key to force a retry.
 A consumed receipt describes its existing job, not authority for another run.
 
-Older schemas can retain their original confirmation flow only where the backend
-allows it. Never drop approval fields on a receipt-shaped request, use a local
+An older ordinary confirmation flow is usable only where the live backend
+explicitly allows it. Never drop approval fields on a receipt-shaped request, use a local
 confirmation as a substitute, or omit the receipt after `approval_required`.
 If the bridge cannot forward the advertised receipt, explain the client upgrade
 gap or use the supported human workflow. Do not raise exposure to make it work.

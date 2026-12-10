@@ -1,10 +1,10 @@
 {
-  "version": "1.0.0-rc.8",
+  "version": "1.0.0-rc.11",
   "status": "public-prerelease",
-  "owner_approved": "2026-11-20",
-  "source_commit": "19ecfe3be4484bf528d7a4e912743f3d8c21ee51",
+  "owner_approved": "2026-12-10",
+  "source_commit": "987f91b448aeb347e70adeb4a7f538ec965b26e4",
   "repository": "valeronlabs/netconverter-skills",
   "source_history": "private; excluded from this distribution",
-  "asset_policy": "Original RC8 release assets are unchanged; release-manifest publication records build-time candidate status.",
-  "acceptance": "Limited; final RC8 ChatGPT, Cowork UI and Cursor acceptance pending. See README."
+  "asset_policy": "Release assets are byte-identical to the packaged build of source_commit; release-manifest publication records build-time candidate status.",
+  "acceptance": "Pending; see README."
 }

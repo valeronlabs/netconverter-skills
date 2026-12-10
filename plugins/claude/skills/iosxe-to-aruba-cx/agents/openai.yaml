@@ -1,0 +1,4 @@
+interface:
+  display_name: "iosxe-to-aruba-cx"
+  short_description: "Guide a Cisco IOS-XE to Aruba CX migration"
+  default_prompt: "Use $iosxe-to-aruba-cx to help with my NetConverter migration."

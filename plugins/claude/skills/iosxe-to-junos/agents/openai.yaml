@@ -1,0 +1,4 @@
+interface:
+  display_name: "iosxe-to-junos"
+  short_description: "Guide a Cisco IOS-XE to Juniper JunOS migration"
+  default_prompt: "Use $iosxe-to-junos to help with my NetConverter migration."

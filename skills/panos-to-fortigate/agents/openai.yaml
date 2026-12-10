@@ -1,0 +1,4 @@
+interface:
+  display_name: "panos-to-fortigate"
+  short_description: "Guide a Palo Alto PAN-OS to FortiGate migration"
+  default_prompt: "Use $panos-to-fortigate to help with my NetConverter migration."

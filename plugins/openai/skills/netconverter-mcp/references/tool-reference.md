@@ -13,8 +13,14 @@ an old tool name alone does not establish the newer contract.
 | Discover source | bridge `list_workspace_files`; hosted `list_source_files` | Local relative paths and uploaded server file IDs are different; bounded metadata only, not format validation |
 | Start guided migration | bridge `submit_file(job_type="prescan")`; hosted `start_prescan` | Authorized path or uploaded file ID; explicit source, target and role; no manual UI prescan prerequisite when exposed |
 | Submit analysis/direct conversion | bridge `submit_file` | Workspace path only; requested job type and role-specific vendor codes |
-| Wait/resume | `wait_for_job`, `job_status`, `list_jobs` | Bounded waits; retain receipt; no blind resubmission |
+| Wait/resume | bridge-only `wait_for_job`, `job_status`; hosted/bridge `list_jobs` | Hosted MCP has neither Terminal helper; use bounded, paced polling and retain the receipt; no blind resubmission |
 | Overview/evidence | `get_job_brief`, `get_evidence` | Page sections; preserve truncation and unknowns |
+| Why this needs review | `why_needs_review` | Use first for review holds or what to fix first; follow its named evidence sections and preserve ledger versus legacy-match basis |
+| Cutover / MOP | hosted `get_mop` | Read-only conversion procedure; readiness and holds before push steps; preserve unsupported sections |
+| One rule's translation | hosted `explain_rule` | Required `rule` name or source line; disambiguate returned candidates; emitted lines require authorized content review |
+| Artifact inventory | hosted `list_artifacts` | Metadata/download paths only; rendered-on-download files may have no hash yet; do not invent one |
+| Compare runs | hosted `diff_runs` | Explicit `job_a` and `job_b`; bounded configuration diff when authorized; preserve strict-view omissions and both engine identities |
+| Rerun a finished conversion | hosted `rerun_job` | Tenant-flagged write, only when exposed, enabled and explicitly authorized; new job using the current engine and stored inputs |
 | Reports | `get_report` | Explicit validation or optimization job id |
 | Source interfaces | `get_interface_summary` | Source IR only; no `side` argument; never label these rows emitted output |
 | Emitted target interfaces | `get_target_config(section="interface_details")` | Verify `source_of_truth=emitted_config`; mapped-model fallback is not emitted proof |
@@ -24,14 +30,28 @@ an old tool name alone does not establish the newer contract.
 | Object uses and impact | `get_object_dependencies`, `get_dependency_chains`, `get_critical_object_impact` | Direct uses, modeled transitive chains and blast radius are distinct; retain scope and coverage |
 | Translation lineage | `get_translation_edge_summary` | `TRANSLATES_TO` evidence describes recorded source/target mappings, not equivalence |
 | Routes, VPN, scope | `get_route_summary`, `get_vpn_summary`, `get_management_config` | Disclose unmodelled/manual elements |
-| Flow/intent | `simulate_flow`, `compare_against_intent` | Modelled scope only; no live traffic claim |
+| Flow/intent | `simulate_flow`, `compare_against_intent`; hosted `prove_flows` | Modelled scope only; batch proof requires 1–25 flows, each with `source_ip` and `destination_ip`; preserve untestable results |
 | Output | `get_target_config`; bridge `download` | Authorized samples versus files; explicit YAML/NCIR exports require advertised `export_kind`; receipts only |
 | Guided decisions | `list_operations`, `get_decision_document`, `validate_decision_document`, `propose_operations`, `submit_conversion` | Explicit prescan id; bounded reads; schema-check choices before writes, validate persisted revision afterward |
 | Server human review | `request_submission_review`, `get_submission_approval` | Eligible accounts only; exact revision and verified server receipt; no local-confirmation substitute |
 | Mapping | `get_mapping_questions`, `validate_mapping`, `apply_mapping_answers` | Page questions and used ports when advertised; at most 200 answers per validate/apply; new conversion |
 | Diagram | `get_diagram`; bridge `preview_diagram` | Use returned descriptor; bounded nodes |
-| Knowledge | `kb_search`, `kb_explain`, `vendor_capability_lookup` | Knowledge coverage is not product support |
+| Knowledge | `kb_search`, `kb_explain`, `vendor_capability_lookup` | Knowledge coverage, including vendor enums, is not conversion support |
+| KB/job retrieval | `search`, `fetch` | Search returns KB/job result IDs; fetch an exact returned ID, follow KB section/offset paging, preserve truncation |
+| Lower disclosure | `set_view_level` | Requested lowering only; never raise or reconnect to bypass a restriction; report returned scope and expiry |
 | Other parsed facts | `query_ir` | Bounded NCIR fallback after purpose-built tools; no arbitrary Cypher or raw GraphDB access |
+
+Rows marked **hosted** describe tools observed on that transport, not a bridge
+allowlist promise. Use them through a bridge only if that connection actually
+advertises them. Missing tools remain a capability gap, not permission to change
+credentials or view level.
+
+`rerun_job` is not a status check or automatic repair. Confirm the requested
+finished conversion and authorization to queue new work; preserve its source job.
+Use one stable `idempotency_key` for that exact rerun, honor refusals and any native
+confirmation, and retain `new_job_id` to resume. After completion, use `diff_runs`
+with the original and new IDs where exposed. An expired retry window does not
+authorize a new key. Do not substitute it for prescan `submit_conversion`.
 
 `prescan` is a job type for bridge `submit_file`. The conditional hosted
 `start_prescan` entrypoint accepts an uploaded `file_id`, vendor pair, explicit
