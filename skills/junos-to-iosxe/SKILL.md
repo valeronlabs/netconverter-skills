@@ -8,7 +8,7 @@ metadata:
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.11` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.12` (generated release identity).
 
 # Juniper Junos to Cisco IOS-XE
 
@@ -45,12 +45,18 @@ General vendor behaviour, from public Juniper and Cisco documentation:
 ## With a NetConverter account
 
 1. `get_account`: confirm sign-in and whether guided migration is enabled.
-2. Establish the target platform and IOS-XE release, and whether the device is a router or a switch (and a virtual chassis or stack). Use what the user stated; ask only for what is missing.
+2. Confirm the user's exact destination model, IOS-XE release and router or switch role. Reuse facts already supplied. Discover assessed pairs using `vendor_capability_lookup` with `vendor="cisco_ios_xe"`, `feature="target_profiles"` and that role as `technology`. An undecided destination can proceed to prescan. Conversion requires a matching model and release.
 3. `migration_guide`, with the pair and target written into the question; cite what it returns. Before a job exists this answer is general: say so. Use `vendor_capability_lookup` for a feature that may have no equivalent.
 4. Ask before uploading: a file path in the message is not consent. On yes, submit the file **by path** as a prescan. Never open, paste or quote the configuration file. The file must be the full configuration, not a section. Ask whether it is in set or hierarchical (curly-brace) format and submit it as that format: do not guess, because a file submitted as the wrong format converts to nothing.
 5. Show every file confirmation the bridge issues, including a reissued one. A yes to upload covers the prescan only. Starting the conversion needs its own yes, after the user has seen the decisions. Before converting, record what the user stated about the target (model, version, format, NAT or routing mode) as decisions; where the job offers no such decision, say so before converting, not after. Then work the decisions, convert and review as the netconverter-mcp skill describes.
 
 ## Reviewing a finished job
+
+For an IOS-XE guided prescan, inspect `list_operations` and record the selected pair through `scope.iosxe_target_profile` when offered. Pass `target_model` and `target_version` together in its `parameters`. Validate and review the resulting revision before submission. Preserve the assessment revision and device-validation flag.
+
+For firewall filters, compare the source and target evidence for each filter family, term order, attachment and packet effect. Where the job exposes `source_term_id`, use it to follow the same logical term across revisions and any expansion into multiple target entries. Terms with the same display name can belong to different filters. Review IPv4 TTL, IPv6 hop limit, IPv6 header and ICMP selectors in their own families. An unresolved predicate, missing named policer or unsupported sharing mode needs an explicit disposition.
+
+For control-plane policing (CoPP), check which traffic each classifier selects and what the corresponding policy class does. A classifier permit can lead to a drop. Check class order, the default for each address family, the attachment, rate in bits per second, burst in bytes and conform/exceed actions. Use the selected profile's support result. C8000V custom ingress CoPP and Catalyst system control-plane policing have different capabilities. For a recommendation, cite knowledge evidence that matches the device role, proposed model and release, family and attachment. Keep missing evidence and on-device acceptance checks visible.
 
 Read the target from `get_job_brief`; do not ask again. If it differs from what the user says they deploy, report that first: the fix is a re-run with the right target, not an edit of the output. Read `why_needs_review` and `get_evidence` before saying anything about readiness. Then check the topics the user raised, and any of these the review items touch, asking `migration_guide` how NetConverter handles each: VLAN name to id mapping; interface, unit and port-channel mapping; each routing policy and what redistribution became; administrative distance against the source's route preference; VRFs; spanning tree mode; filters and control-plane protection; anything the job says is completed by hand.
 

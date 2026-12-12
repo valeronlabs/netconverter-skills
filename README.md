@@ -1,56 +1,104 @@
-# NetConverter customer toolkit
+# NetConverter Network Migration
 
-NetConverter — by ValeronLabs LLC. **Public prerelease 1.0.0-rc.11.**
+NetConverter — by ValeronLabs LLC. **Public prerelease 1.0.0-rc.12.**
 
 Skills for collecting network evidence, planning migrations and guiding NetConverter jobs. The collection and checklist skills work without a NetConverter account. MCP operations require an authorized account and enabled server capabilities. No device deployment is included.
 
-## Included skills
+## Start without an account
 
-| Skill | Purpose |
-|---|---|
-| [Firewall pre-migration checklist](skills/firewall-pre-migration-checklist/SKILL.md) | Scope a migration, identify missing evidence, assess risks and plan validation/cutover. |
-| [Safe configuration collection](skills/safe-config-collection/SKILL.md) | Select appropriate collection methods, capture scope and supporting evidence, and disclose missing information. |
-| [NetConverter MCP](skills/netconverter-mcp/SKILL.md) | Guide server-side migration decisions and review migration, validation and optimization evidence using hosted MCP or Terminal transport. |
+[Open the firewall migration checklist](https://netconverter.ai/skills/firewall-pre-migration-checklist.html)
+or install its standalone skill. Try asking “What evidence do I need before migrating a Cisco ASA to Palo Alto?”
+Describe your source platform, destination and scope. Keep passwords and configuration files out of the conversation.
 
-## Migration path skills (in testing)
+## Choose a download
 
-One skill per migration path. Each guides a NetConverter guided migration for that path through the hosted MCP server or the Terminal bridge: the file is submitted by path, decisions are shown before conversion, and readiness comes from the job's evidence. They do not convert by hand.
+[All downloads](https://github.com/valeronlabs/netconverter-skills/releases/tag/v1.0.0-rc.12) · [SHA-256 checksums](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/SHA256SUMS.txt) · [Assistant setup](https://netconverter.ai/mcp.html#clients)
 
-| Skill | Path |
-|---|---|
-| [asa-to-panos](skills/asa-to-panos/SKILL.md) | Cisco ASA to Palo Alto PAN-OS |
-| [asa-to-fortigate](skills/asa-to-fortigate/SKILL.md) | Cisco ASA to Fortinet FortiGate |
-| [asa-to-fmc](skills/asa-to-fmc/SKILL.md) | Cisco ASA to Cisco FMC |
-| [fortigate-to-panos](skills/fortigate-to-panos/SKILL.md) | Fortinet FortiGate to Palo Alto PAN-OS |
-| [panos-to-fortigate](skills/panos-to-fortigate/SKILL.md) | Palo Alto PAN-OS to Fortinet FortiGate |
-| [checkpoint-to-panos](skills/checkpoint-to-panos/SKILL.md) | Check Point to Palo Alto PAN-OS |
-| [checkpoint-to-fortigate](skills/checkpoint-to-fortigate/SKILL.md) | Check Point to Fortinet FortiGate |
-| [iosxe-to-junos](skills/iosxe-to-junos/SKILL.md) | Cisco IOS-XE to Juniper JunOS |
-| [junos-to-iosxe](skills/junos-to-iosxe/SKILL.md) | Juniper JunOS to Cisco IOS-XE |
-| [iosxe-to-aruba-cx](skills/iosxe-to-aruba-cx/SKILL.md) | Cisco IOS-XE to Aruba CX |
-| [arubaos-to-aruba-cx](skills/arubaos-to-aruba-cx/SKILL.md) | ArubaOS to Aruba CX |
+| Package | Source | Download |
+|---|---|---|---|
+| Local marketplace for Claude Code and Codex | [Manifests](plugins/) | [Marketplace ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/netconverter-marketplace.zip) |
+| Claude plugin with two optional [agents](plugins/claude/agents/) | [Claude files](plugins/claude/) | [Claude ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/network-migration-claude.zip) |
+| OpenAI plugin for testing | [OpenAI files](plugins/openai/) | [OpenAI ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/network-migration-openai.zip) |
 
-Status: in testing. Each was run on one client (Claude Code) with synthetic configurations against the hosted server. In those runs the asa-to-fortigate, iosxe-to-junos and junos-to-iosxe guided scenarios did not pass: a reissued file confirmation was not always shown to the user, and target details stated in chat (version, model, NAT mode) were not recorded on the job. ChatGPT, Codex and Cursor are not tested. The Check Point paths were run for the refusal case only. Review every result before use.
+Find the [full skill catalog](https://netconverter.ai/skills.html) on the website. The [Terminal](https://github.com/valeronlabs/netconverter-terminal), [Local](https://github.com/valeronlabs/netconverter-local) and [Collectors](https://github.com/valeronlabs/netconverter-collectors) repositories are separate.
+
+## Three skills included in the plugin
+
+| Skill | Purpose | Download |
+|---|---|---|
+| [Firewall pre-migration checklist](skills/firewall-pre-migration-checklist/SKILL.md) | Scope a migration, identify missing evidence, assess risks and plan validation/cutover. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/firewall-pre-migration-checklist.zip) |
+| [Safe configuration collection](skills/safe-config-collection/SKILL.md) | Select appropriate collection methods, capture scope and supporting evidence, and disclose missing information. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/safe-config-collection.zip) |
+| [NetConverter MCP](skills/netconverter-mcp/SKILL.md) | Guide server-side migration decisions and review migration, validation and optimization evidence using hosted MCP or Terminal transport. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/netconverter-mcp.zip) |
+
+## Standalone migration path skills (in testing)
+
+Install these individually for testing. Each uses NetConverter to guide a specific migration. The Terminal bridge submits selected files by path. Review decisions before conversion and check the resulting evidence before planning a cutover.
+
+| Skill | Path | Download |
+|---|---|---|
+| [asa-to-panos](skills/asa-to-panos/SKILL.md) | Cisco ASA to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/asa-to-panos.zip) |
+| [asa-to-fortigate](skills/asa-to-fortigate/SKILL.md) | Cisco ASA to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/asa-to-fortigate.zip) |
+| [asa-to-fmc](skills/asa-to-fmc/SKILL.md) | Cisco ASA to Cisco FMC | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/asa-to-fmc.zip) |
+| [fortigate-to-panos](skills/fortigate-to-panos/SKILL.md) | Fortinet FortiGate to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/fortigate-to-panos.zip) |
+| [panos-to-fortigate](skills/panos-to-fortigate/SKILL.md) | Palo Alto PAN-OS to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/panos-to-fortigate.zip) |
+| [checkpoint-to-panos](skills/checkpoint-to-panos/SKILL.md) | Check Point to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/checkpoint-to-panos.zip) |
+| [checkpoint-to-fortigate](skills/checkpoint-to-fortigate/SKILL.md) | Check Point to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/checkpoint-to-fortigate.zip) |
+| [iosxe-to-junos](skills/iosxe-to-junos/SKILL.md) | Cisco IOS-XE to Juniper JunOS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/iosxe-to-junos.zip) |
+| [junos-to-iosxe](skills/junos-to-iosxe/SKILL.md) | Juniper JunOS to Cisco IOS-XE | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/junos-to-iosxe.zip) |
+| [iosxe-to-aruba-cx](skills/iosxe-to-aruba-cx/SKILL.md) | Cisco IOS-XE to Aruba CX | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/iosxe-to-aruba-cx.zip) |
+| [arubaos-to-aruba-cx](skills/arubaos-to-aruba-cx/SKILL.md) | ArubaOS to Aruba CX | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.12/arubaos-to-aruba-cx.zip) |
+
+Status: in testing. Each was run on one client (Claude Code) with synthetic configurations against the hosted server. In those runs the asa-to-fortigate, iosxe-to-junos and junos-to-iosxe guided scenarios did not pass: a reissued file confirmation was not always shown to the user, and target details stated in chat (version, model, NAT mode) were not recorded on the job. Authenticated workflows in ChatGPT, Codex and Cursor remain unverified for this release. The Check Point paths were run for the refusal case only. Review every result before use.
 
 The Claude wrapper includes **migration-architect** and **evidence-reviewer** agents for planning and evidence review. These prompts do not grant permissions or approve deployment. The experimental sanitizer is excluded.
 
-## Download and install
+## Install one way
 
-Use the [1.0.0-rc.11 release](https://github.com/valeronlabs/netconverter-skills/releases/tag/v1.0.0-rc.11). Download the desired archive and SHA256SUMS.txt from that same release; verify its SHA-256 before extraction. Keep one installation route to avoid duplicate skills.
+### Claude Code
 
-- Standalone: extract one skill ZIP and copy its entire folder into the client skills directory (Claude Code: ~/.claude/skills/; Codex: ~/.agents/skills/; Cursor: ~/.cursor/skills/). Preserve existing instructions and unrelated skills.
-- Markdown: merge netconverter-mcp.md into the assistant instructions you already use. Do not replace an existing AGENTS.md, CLAUDE.md or other instruction file. Do not also activate the equivalent standalone skill.
-- Claude plugin: extract netconverter-private-marketplace.zip to a stable local folder, then run the commands below with that actual path. The historical `netconverter-private` catalog name remains for compatibility; it does not restrict this public download.
+Add this GitHub marketplace for the selected release, then install the plugin.
 
 ```sh
-claude plugin validate "/absolute/toolkit-folder/plugins/claude" --strict
-claude plugin marketplace add "/absolute/toolkit-folder"
-claude plugin install netconverter-customer-toolkit@netconverter-private
+claude plugin marketplace add valeronlabs/netconverter-skills#v1.0.0-rc.12
+claude plugin install network-migration@netconverter
 ```
 
-Start a fresh session, inspect `/mcp`, and complete interactive NetConverter sign-in. The portable wrapper and local marketplace catalog are also supplied for clients supporting them; they are not an approved public marketplace listing. Installing an MCP connector alone does not prove skills were installed.
+Start a fresh session, inspect `/mcp`, then sign in through your browser for connected work.
 
-For upgrades, retain a backup, disable the previous managed copy and install the selected version in one scope. Verify the bundled VERSION and skill activation in a new conversation. To remove, use the client plugin manager or delete only the installed skill folder/managed instruction block. Preserve credentials, unrelated instructions and customer files.
+### Codex CLI and ChatGPT
+
+For Codex CLI, add the marketplace at the release tag.
+
+```sh
+codex plugin marketplace add valeronlabs/netconverter-skills --ref v1.0.0-rc.12
+codex plugin add network-migration@netconverter
+```
+
+For clients supporting local marketplaces, extract `netconverter-marketplace.zip`
+to a stable folder. Add that folder as a marketplace and choose **NetConverter Network Migration**.
+The catalog is in `.agents/plugins/marketplace.json`. Client support and workspace permissions vary.
+Directory approval and sign-in on this version remain unverified.
+
+### Downloads and standalone skills
+
+Choose the [1.0.0-rc.12 release](https://github.com/valeronlabs/netconverter-skills/releases/tag/v1.0.0-rc.12).
+Verify the archive against SHA256SUMS.txt from that release before extracting.
+
+- For a single skill, extract its ZIP and copy the whole folder into
+  `~/.claude/skills/`, `~/.agents/skills/` or `~/.cursor/skills/` as appropriate.
+- For Markdown instructions, merge `netconverter-mcp.md` into your existing assistant instructions.
+  Preserve all unrelated content. Disable equivalent standalone skills or plugins first.
+- To install the Claude plugin from disk, extract `netconverter-marketplace.zip` and
+  replace the GitHub source in the marketplace command with the absolute extracted folder path.
+
+### Upgrade or remove
+
+If you installed `netconverter-customer-toolkit@netconverter-private`, disable that plugin
+and any duplicates before adding `network-migration@netconverter`. The new catalog name requires
+a new installation. Keep a backup until you verify the bundled VERSION and the checklist in a fresh
+conversation. Remove the old marketplace only if nothing else uses it. To roll back, disable
+the new plugin before restoring the old one. To remove a skill or plugin, use the plugin manager
+or remove only that skill folder. Keep credentials, customer files and unrelated instructions intact.
 
 ## Hosted MCP and local files
 
@@ -71,12 +119,12 @@ A configured bridge retains its absolute workspace. Folder scope, disclosure lev
 
 ## Verification and limitations
 
-This is a prerelease, not a claim of universal client compatibility or deployment readiness. Earlier actual ChatGPT and Claude guided tests showed selected server-side YAML interface changes in downloaded PAN-OS output; no-op proposals preserved revision/hash and declined options stayed unchanged. Claude package activation and isolated install/upgrade/removal were exercised. An earlier prerelease added clearer source/target routing and package-version identity. Packaging checks pass for this version, but installed ChatGPT acceptance of this version is pending, and the release recommendation check for it reports hold. Cowork UI, Cursor and native Windows workflows beyond automated checks remain unverified.
+This is a prerelease, not a claim of universal client compatibility or deployment readiness. Earlier actual ChatGPT and Claude guided tests showed selected server-side YAML interface changes in downloaded PAN-OS output; no-op proposals preserved revision/hash and declined options stayed unchanged. Claude package activation and isolated install/upgrade/removal were exercised. An earlier prerelease added clearer source/target routing and package-version identity. Installed ChatGPT acceptance and authenticated workflow tests for this version remain pending. Cowork UI, Cursor and native Windows workflows beyond automated checks remain unverified.
 
 Source interface inventory is not emitted target configuration. Use the available target reader for emitted interfaces. Jobs and evidence may require manual review; conversion completion does not prove device acceptance or traffic equivalence. Available operations depend on source, target, device type, tenant permissions and server tools. Unsupported decisions must be disclosed rather than invented.
 
 ## Provenance
 
-Customer files here are exported from the allowlisted 1.0.0-rc.11 artifacts. Private qualification traces, internal test identities, experimental candidates and Git history are excluded. Release assets remain byte-for-byte unchanged from source commit 987f91b448aeb347e70adeb4a7f538ec965b26e4. The original release-manifest.json and bundled README text retain their build-time private-candidate labels; this repository and GitHub prerelease record the later owner-approved public distribution. SHA256SUMS.txt covers release downloads, not GitHub's automatic source ZIP.
+Customer files here are exported from the allowlisted 1.0.0-rc.12 artifacts. Private qualification traces, internal test identities, experimental candidates and Git history are excluded. Release assets remain byte-for-byte unchanged from source commit 9a5068be3bc44cc28c6bf9f4dda1db0ed2ff3c3a. The original release-manifest.json records build-time candidate status. This repository and GitHub prerelease record the later owner-approved public distribution. SHA256SUMS.txt covers release downloads, not GitHub's automatic source ZIP.
 
 [Privacy](https://netconverter.ai/privacy.html) · [Terms](https://netconverter.ai/terms.html) · [LICENSE](LICENSE) · [NOTICE](NOTICE)

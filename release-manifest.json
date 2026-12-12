@@ -2,27 +2,27 @@
   "assets": {
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE": "4eedf4c12a63cb06e8b27e1c5bb058acac0a2271402eaac8f00336dda69517b1",
-    "arubaos-to-aruba-cx.zip": "c6ae7f7223e05f57e5a9ecefee419b28a1d4d17b8b6dc2c793edea9738dfd8fa",
-    "asa-to-fmc.zip": "6c7c0d96021d6288601aa843fcff35a0f7318951ba9b1db73cd36cc11bd5d7df",
-    "asa-to-fortigate.zip": "f78455c824ff84677b1e9bb8138ecf871e44f9a7bf8170452629d0931644c83d",
-    "asa-to-panos.zip": "ec51331f8dc28cf7adaad735eff1650a734d2062f54bab8dda466feb14604162",
-    "checkpoint-to-fortigate.zip": "1806f6119e8686da74266fcc66195032228f8a1d2dce24e03e1134db2f7e5f32",
-    "checkpoint-to-panos.zip": "f0a09bb21eff4064cac7874a91ccfd88fbba85f66329471e4233113e42788efe",
-    "firewall-pre-migration-checklist.zip": "21654b66c20ad189ac12c783debded76aad2e5af8a4ede50791b88ee4ab7be91",
-    "fortigate-to-panos.zip": "32fe51827d9cd52026cbfbe27df04774e78e4a2ab261478fd4055649213c9c82",
-    "iosxe-to-aruba-cx.zip": "0c6e69208b1c8a86d48634e5305f02d16a2a86134bc5c468aef35979a9ae2716",
-    "iosxe-to-junos.zip": "5cbd4a76b6084766583ebadb3f1d1b2d17284ec4f2f6eb09b2d76493bd2543e1",
-    "junos-to-iosxe.zip": "85131802a94f321eda03931209ae4536eb1ed3482705172fe1335c6927325306",
-    "netconverter-claude-toolkit.zip": "30c282f1ab2e3d8ae6b30056171919a93b2ab21c1aa0367655bf4cb7cc3128e0",
-    "netconverter-customer-toolkit.zip": "d6ff34165826a93acd2b99eb92f96d8434560f7c8677c6f533cfae1beb8b7d15",
-    "netconverter-mcp.md": "a9caaf03d35be1221f6c0af8489947ef7e6fa5fbb882956a9dfbd5fb771baa26",
-    "netconverter-mcp.zip": "bd563510f09b42bbfdea79bda59e7d2d044fc4b30f74a367cf9dd75e1ea7a6a1",
-    "netconverter-private-marketplace.zip": "77d4efdcdd386d4987294367689c9a156cce48e96271b98294fe65284fcdf45a",
-    "netconverter.skill": "bd563510f09b42bbfdea79bda59e7d2d044fc4b30f74a367cf9dd75e1ea7a6a1",
-    "panos-to-fortigate.zip": "626f17577aa9e996dd9f7250b068c305c225c7430ffc7d9cd33304e09f104418",
-    "safe-config-collection.zip": "80b1dcf350b936a99167cf6095aa9f2270bcc1d30ec1404e6425b796d3e11708"
+    "arubaos-to-aruba-cx.zip": "e938dbe8a0e21dbab99de2367208cd5220da84dbcec8a390f44b1e8a617ade0d",
+    "asa-to-fmc.zip": "c9fe4da63b3874b7af765454d095ed6a56b6c1262fe8611ff24764fa653671ce",
+    "asa-to-fortigate.zip": "c8c5421de45a194c79e44fb302a58a8f98422c8f9ede5ad3de16e1862f17860c",
+    "asa-to-panos.zip": "5fceb7c23e14b7163540fac25ebc33d3d25a842c0c8e679e4f5c619a9ed656a9",
+    "checkpoint-to-fortigate.zip": "6d4d1b010e58b0df8e0ca078358acf863fcd2926bd55cdd7fa1fa8b861c1bcfe",
+    "checkpoint-to-panos.zip": "3f24ef31cfb4337059b90818816941f0ff8a28a6d54531ad9d24a96395b2a4b4",
+    "firewall-pre-migration-checklist.zip": "677ec93b2779f1b2d8d5fe950f8b2a246e4ce893114163e7c68c0158909fc7aa",
+    "fortigate-to-panos.zip": "74f6a769e8c284559c5b48aeac9ede5f9c4513b1a4c3f77afb4129504b033520",
+    "iosxe-to-aruba-cx.zip": "ceab13d41b018fa86bb9e60cf676257cc5d8c1a461fc4b7ef5cb6d7ad6bb98fd",
+    "iosxe-to-junos.zip": "3aa629b85ad13a8ae7804cf22759353e254388a69d15f726b16e9fab4bcba47f",
+    "junos-to-iosxe.zip": "f2a9843cf9ceaff6b886a7516858900513208a9441afba5d67ddd7d5d673be27",
+    "netconverter-marketplace.zip": "de91164dd4a4c003f548239a614ebc3a8d77b743134e3135b1807819d1f49684",
+    "netconverter-mcp.md": "b987835ce40d5234d0cf461630ec728d022007c5cb07fe9b9791d1b5560ba76b",
+    "netconverter-mcp.zip": "6fa551547f7f52a3e9b69e918d3977ad03b1a11ab32f49270899cb53a23066a4",
+    "netconverter.skill": "6fa551547f7f52a3e9b69e918d3977ad03b1a11ab32f49270899cb53a23066a4",
+    "network-migration-claude.zip": "7dadae02e5bd20d8e7852e51585fbb08f914bbbe48fe37f7c95fef6eb2cf812e",
+    "network-migration-openai.zip": "0ecfe3aba0b369990222a4449eabb5a3e469f124b07886b60c6b61ce546bd7f7",
+    "panos-to-fortigate.zip": "50e5ba6fb890ed2e7e8d5140d6010aceb1b47b8d79d8a3aaf570fca06db40406",
+    "safe-config-collection.zip": "b11cad3af74c46344e5ff3fa004ac8f7963f802dcdc2bf5bf388fdb85c7805b6"
   },
-  "commit": "987f91b448aeb347e70adeb4a7f538ec965b26e4",
+  "commit": "9a5068be3bc44cc28c6bf9f4dda1db0ed2ff3c3a",
   "dirty": false,
   "plugin": {
     "agents": [
@@ -30,12 +30,17 @@
       "evidence-reviewer"
     ],
     "artifacts": {
-      "claude": "netconverter-claude-toolkit.zip",
-      "marketplace": "netconverter-private-marketplace.zip",
-      "portable": "netconverter-customer-toolkit.zip"
+      "claude": "network-migration-claude.zip",
+      "marketplace": "netconverter-marketplace.zip",
+      "portable": "network-migration-openai.zip"
     },
     "connection": "plugin/connection.json",
-    "metadata": "plugin/metadata.json"
+    "metadata": "plugin/metadata.json",
+    "skills": [
+      "firewall-pre-migration-checklist",
+      "safe-config-collection",
+      "netconverter-mcp"
+    ]
   },
   "publication": "private-candidate",
   "repository": "valeronlabs/netconverter-skills",
@@ -59,13 +64,13 @@
   "sources": {
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE": "4eedf4c12a63cb06e8b27e1c5bb058acac0a2271402eaac8f00336dda69517b1",
-    "plugin/INSTALL.md": "d7db57d5321b20734cc9d08dce0c3dd835f8cf7def3c5ac221a5b25d2dd8c44f",
+    "plugin/INSTALL.md": "f0d25b0bb3ddcd3f860551ff09538b7c131b2e151b592849d5bc6bf8a88f8c90",
     "plugin/agents/evidence-reviewer.md": "ae0edab07bf592c751e0a753346b44de351c012269fd3015782f1e126a1c30c3",
     "plugin/agents/migration-architect.md": "13ea0ce94fd66f80a8938c929883e12424d24927b4240c5eec93e7125913df19",
     "plugin/assets/icon.png": "93da18540dc4c0b7ea61724cd9eba3a0158fb29c975a0727091958011c9d3736",
     "plugin/connection.json": "0514fa39c80f774692396562165642978d54ca7a73b5476670817625d5dae4a8",
-    "plugin/metadata.json": "18457232b39da09ed13f0241f3cfed833bcb2a0e8bce3931886b66fc4e787271",
-    "release-manifest.json": "430d6209aa553a9d5021507c186ceb9106af888a266809954a68e997f40e23f6",
+    "plugin/metadata.json": "bfad63f256f3a10e3792ec47d27c46bc79ccca8fc6835f02a22396c0f45cdd8e",
+    "release-manifest.json": "e8e5eb6658e72b75ef7c4334291d4fd3ea87442ac6d027bf7c6171a20f7348f8",
     "skills/arubaos-to-aruba-cx/SKILL.md": "0088510161c2438aba2a381f345253fee4099139503c6aa31f410fad9098a963",
     "skills/arubaos-to-aruba-cx/agents/openai.yaml": "64454ea72b8d72518e85ac81a443a3587a25461005a68fe5778faf28895e1234",
     "skills/asa-to-fmc/SKILL.md": "ed3f9db7c078dde59ffb2507eab67f3ea8ad9025e7917bc74c9ac079629028b7",
@@ -87,14 +92,14 @@
     "skills/iosxe-to-aruba-cx/agents/openai.yaml": "344504785a10f1206ddd944f583598f4ed0d7115c990153eec2d1d5b0d1b10e3",
     "skills/iosxe-to-junos/SKILL.md": "8e90e6baf23930adbce11c1e31960c036607292a6e8fbc37f0a14a36e86e55f4",
     "skills/iosxe-to-junos/agents/openai.yaml": "bdf087b68bd9a2bc5c904b4bb5db2f53fd8ba68c00c6702d20122db31693b56b",
-    "skills/junos-to-iosxe/SKILL.md": "a1effdb942efa5ab78d17f8f1e5e017467c156b14864f9e2751823466248e98d",
+    "skills/junos-to-iosxe/SKILL.md": "17dc1b60c35280ad24de15d246013d8edffbb7236575b664dc3531c459629fc6",
     "skills/junos-to-iosxe/agents/openai.yaml": "6019d750d7822161373a2aa66fe2343ff1042a40154ede74e4688449c4ee84d6",
     "skills/netconverter-mcp/SKILL.md": "3a731267d5f541bbb510af4fb0490a9b447566675da8b4c11aa3c794326b5f7e",
     "skills/netconverter-mcp/agents/openai.yaml": "433f0ac9b1d3bfed565de70fe69761c3db5872f07f64ca9d6fa554985e35f904",
     "skills/netconverter-mcp/references/examples.md": "8330bd6ee2deb38ee33c1c1e5db69e845664743a8eb0a941607ca338db15803f",
     "skills/netconverter-mcp/references/file-transfers.md": "d3a69a70c08812d327fdfd086f53ce8408e4477765248281350bc6533abe7e8e",
     "skills/netconverter-mcp/references/guided-decisions.md": "6b17dc772890dd1de4743321536d8c4723876d522505a4ac99ba9ca4e50243c4",
-    "skills/netconverter-mcp/references/platforms.md": "10c56c32abb58f03788af4eb450c4440c307071678af40be62963d33a0f15c96",
+    "skills/netconverter-mcp/references/platforms.md": "00becf136121ee53e5850a9ac64a72e247ee50e6c3beb52ee9c0004390d6fc89",
     "skills/netconverter-mcp/references/project-brief.md": "8e721719bdee74524391d0f9843d5b8f3ca16e472d27677b6f8e9dffcbb68176",
     "skills/netconverter-mcp/references/tool-reference.md": "e970ad0dd18903b4a2a02bda7d2ee4855332bb64477f79dc7ab0ced7901f982f",
     "skills/netconverter-mcp/references/troubleshooting.md": "27df6e2b1997f3a460c5484d8acdd8b3bc0c039204bb4cc4de9c44ab760f4715",
@@ -104,5 +109,5 @@
     "skills/safe-config-collection/agents/openai.yaml": "e7bff06a327c196c294a0adf6f82b762d09482418af9782355b92d4e3fd8d13b",
     "skills/safe-config-collection/references/collection.md": "c52614f680f406ee1672e432819633e1290168257302bb9558872e9edee0563d"
   },
-  "version": "1.0.0-rc.11"
+  "version": "1.0.0-rc.12"
 }

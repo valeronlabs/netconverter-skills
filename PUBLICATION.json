@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0-rc.11",
+  "version": "1.0.0-rc.12",
   "status": "public-prerelease",
-  "owner_approved": "2026-12-10",
-  "source_commit": "987f91b448aeb347e70adeb4a7f538ec965b26e4",
+  "owner_approved": "2026-12-12",
+  "source_commit": "9a5068be3bc44cc28c6bf9f4dda1db0ed2ff3c3a",
   "repository": "valeronlabs/netconverter-skills",
   "source_history": "private; excluded from this distribution",
   "asset_policy": "Release assets are byte-identical to the packaged build of source_commit; release-manifest publication records build-time candidate status.",

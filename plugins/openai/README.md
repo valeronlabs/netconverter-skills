@@ -1,41 +1,45 @@
-# NetConverter customer toolkit — private candidate
+# NetConverter Network Migration
 
-Use the collection guidance and migration checklist to prepare a network migration,
-with or without a NetConverter account. The MCP workflow guides supported migration,
-validation and optimization jobs and reviews their evidence. This package contains
-no conversion engine or device deployment capability.
+Plan a firewall migration, identify missing evidence and review job findings.
+The plugin includes a pre-migration checklist, collection guidance and the NetConverter MCP workflow.
+The checklist and collection guidance can also be installed separately without a NetConverter account.
 
-Enable this plugin in your supported client and start a fresh conversation. Complete
-NetConverter browser sign-in for the hosted MCP connection. Your account's enabled
-tools and tenant permissions determine what is available. Where the client requests
-advanced OAuth settings, use public client ID `RjSv1z2Gms6iS96s` without a secret.
-Never paste passwords, API keys or customer configuration into connection metadata.
+## Get started
 
-Try: “Help me plan a migration and identify missing evidence,” or “Review the evidence
-for my NetConverter job.” Verify the bundled skill VERSION before qualification.
-Do not enable duplicate standalone copies of these skills. Installation does not
-approve uploads, server writes, tenant changes or deployment.
+For a private candidate, verify `netconverter-marketplace.zip` against its
+`SHA256SUMS.txt` and extract it into a new folder. Add that folder as a local
+marketplace and install `network-migration@netconverter`. Check the bundled
+VERSION before testing. The public repository may still contain an earlier release.
 
-Hosted MCP cannot browse your computer. Local file transport requires the separately
-installed NetConverter Terminal and a deliberately configured workspace, for example
-`netconverter mcp --workspace "/absolute/customer-folder"`. Folder scope and
-disclosure level are separate controls. This plugin does not launch that bridge.
+When the public repository’s default branch carries the version you want,
+install it in Claude Code 2.1.275 or later with
+`/plugin install network-migration --marketplace valeronlabs/netconverter-skills`.
+For other supported clients, use the [installation guide](https://netconverter.ai/skills/install.html).
+Start a fresh conversation after enabling the plugin.
+Try asking “What evidence do I need for a Cisco ASA to Palo Alto migration?”
+Use your browser to sign in to NetConverter when prompted. Ask for a cited explanation
+of how a feature maps to your target. Job access depends on your account and the tools
+enabled by your administrator. Review any proposed changes before approving them.
 
-The Claude wrapper also supplies optional migration-architect and evidence-reviewer
-roles. They plan and review; return proposed writes to the main guided conversation.
-These prompt instructions do not grant or enforce server permissions. Agent support
-varies by client; no cross-client agent compatibility is asserted.
+Never paste passwords, API keys or configuration files into chat.
+The hosted connection cannot browse your computer. To work with a local file,
+install NetConverter Terminal separately and choose an authorized workspace with
+`netconverter mcp --workspace "/absolute/customer-folder"`. Confirm each selected
+upload. Installing this plugin grants no upload permission and deploys nothing to devices.
 
-These are private qualification artifacts, not an approved public listing. Schema
-checks are separate from actual installed-client authentication and workflow tests.
-The current portable MCP schema does not accept the OAuth extension illustrated in
-the OpenAI guide, so the portable artifact uses HTTPS discovery and no invented
-authentication fields. Do not assume direct Codex OAuth is qualified.
+Claude clients that support agents can use the Migration Architect and Evidence Reviewer
+for planning and review. Agents cannot grant permissions or approve changes.
 
-Use the client's plugin manager to disable or uninstall this package. Preserve
-unrelated instructions, customer files and credentials. For upgrades, retain a
-backup and install the selected version; verify its skills in a fresh conversation.
+## Upgrade or remove
 
+Back up existing instructions. Disable the previous plugin and any duplicate standalone skills.
+If you previously installed `netconverter-customer-toolkit@netconverter-private`, add the
+`netconverter` marketplace and install `network-migration`. Verify the bundled VERSION
+and skill activation in a fresh conversation. To roll back, disable the new plugin before
+restoring the old copy. Use the plugin manager to uninstall. Preserve unrelated instructions,
+customer files and credentials.
+
+[Support](https://netconverter.ai/support.html) ·
 [Privacy](https://netconverter.ai/privacy.html) ·
 [Terms](https://netconverter.ai/terms.html) ·
 [Toolkit source](https://github.com/valeronlabs/netconverter-skills) ·

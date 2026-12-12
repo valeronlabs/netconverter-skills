@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "netconverter-customer-toolkit",
-  "description": "Collect network evidence, plan migrations and guide NetConverter jobs.",
+  "name": "network-migration",
+  "description": "Plan, migrate and validate firewall, router and switch configurations with NetConverter.",
   "author": {
     "name": "ValeronLabs LLC"
   },
@@ -11,9 +11,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "NetConverter",
-        "shortDescription": "Network migration planning and evidence review",
-        "longDescription": "Collection guidance and migration checklists work without a NetConverter account. Hosted MCP workflows require an authorized account and enabled server capabilities. No device deployment is included.",
+        "displayName": "NetConverter Network Migration",
+        "shortDescription": "Plan and review migrations",
+        "longDescription": "Build a firewall migration checklist and identify missing evidence. Sign in to NetConverter for supported knowledge tools. With job access, review validation findings and propose mapping changes for approval. No changes are deployed to devices.",
         "developerName": "ValeronLabs LLC",
         "category": "Productivity",
         "capabilities": [
@@ -21,17 +21,18 @@
           "Write"
         ],
         "websiteURL": "https://netconverter.ai",
+        "supportURL": "https://netconverter.ai/support.html",
         "privacyPolicyURL": "https://netconverter.ai/privacy.html",
         "termsOfServiceURL": "https://netconverter.ai/terms.html",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png",
         "defaultPrompt": [
-          "Help me plan a firewall migration and identify missing evidence.",
-          "Review my NetConverter job evidence and explain unresolved findings.",
-          "Guide changes to my migration decisions using the tools available to my account."
+          "Build a Cisco ASA to Palo Alto migration checklist. What evidence do I need?",
+          "Explain how ASA NAT maps to Palo Alto and cite the NetConverter guidance.",
+          "Review my latest NetConverter job and explain which findings still need attention."
         ]
       }
     }
   },
-  "version": "1.0.0-rc.11"
+  "version": "1.0.0-rc.12"
 }

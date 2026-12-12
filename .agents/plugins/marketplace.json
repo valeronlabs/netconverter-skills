@@ -1,11 +1,11 @@
 {
-  "name": "netconverter-private",
+  "name": "netconverter",
   "interface": {
-    "displayName": "NetConverter private candidate"
+    "displayName": "NetConverter Network Migration"
   },
   "plugins": [
     {
-      "name": "netconverter-customer-toolkit",
+      "name": "network-migration",
       "source": {
         "source": "local",
         "path": "./plugins/openai"

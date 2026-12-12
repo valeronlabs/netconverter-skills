@@ -1,12 +1,12 @@
 {
-  "name": "netconverter-private",
+  "name": "netconverter",
   "owner": {
     "name": "ValeronLabs LLC"
   },
-  "description": "Private NetConverter toolkit candidate for installation and workflow qualification.",
+  "description": "Plan, migrate and validate firewall, router and switch configurations with NetConverter.",
   "plugins": [
     {
-      "name": "netconverter-customer-toolkit",
+      "name": "network-migration",
       "source": "./plugins/claude"
     }
   ]

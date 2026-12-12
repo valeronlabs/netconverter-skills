@@ -1,5 +1,5 @@
 <!-- Generated from netconverter-mcp; edit the versioned skill, then regenerate. -->
-# NetConverter assistant instructions — 1.0.0-rc.11
+# NetConverter assistant instructions — 1.0.0-rc.12
 
 Merge this reviewed block into existing instructions; never replace the whole file.
 
@@ -845,6 +845,25 @@ The published matrix distinguishes direct Cisco–Junos router support from swit
 paths through Aruba CX. Live capabilities can expose additional direct switch
 paths and format-to-format paths. Do not hide these disagreements or claim that
 an exposed path has been qualified.
+
+### IOS-XE destination selection
+
+When the connected server exposes it, use `vendor_capability_lookup` with
+`vendor="cisco_ios_xe"`, `feature="target_profiles"` and the intended
+`technology` (`router` or `switch`). REST clients can read `GET /capabilities`
+and the matching destination's `target_profiles` entries. Match both
+`target_model` and `target_version` to the user's intended deployment.
+If the destination is unknown, a prescan can proceed and conversion waits for
+the selection. If an installed client lacks the required fields, use an
+available guided workflow or the portal with the user's agreement.
+
+For guided work, inspect the prescan's `list_operations` result. When offered,
+record `scope.iosxe_target_profile` through `propose_operations` with both
+`target_model` and `target_version` in `parameters`. Use the current
+`base_sha256`, validate the resulting revision and carry that revision through
+review and submission. A direct conversion requires the same assessed pair.
+Preserve the assessment revision and `device_validated` flag. A documented
+and synthetic assessment leaves hardware and traffic verification open.
 
 ASA, Check Point and ArubaOS are not targets. Cross-device-type conversions,
 standalone FTD, Juniper SRX and Arista EOS are excluded. Cisco NX-OS is a
