@@ -63,8 +63,8 @@ explicit choices and output review. Redundancy mechanisms, VPNs, security profil
 manager inheritance and routing policy do not become equivalent merely because
 the syntax converts.
 
-Collection format support and workflow transport support are separate. The
-full-API file-ID bridge can offer selected-device Check Point handoff and FMC
+Collection format support and workflow transport support are separate. A
+connection that accepts uploaded file IDs can offer selected-device Check Point handoff and FMC
 snapshot ZIP conversion or prescan when the connected client/server supports
 that exact vendor, manifest and job type. Preserve the selected gateway/cluster
 or FMC domain/device/policy scope and required capture evidence. Do not extend

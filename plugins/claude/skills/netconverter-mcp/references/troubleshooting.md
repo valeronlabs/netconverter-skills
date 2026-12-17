@@ -6,58 +6,26 @@ https://netconverter.ai/docs/troubleshooting.html.
 
 ## Connection and access
 
-- **No NetConverter tools in the client.** Missing tools alone do not establish
-  a login failure. Inspect the selected connection, client tool filters and
-  connection status first. Claude Code may suppress a bundled MCP server when
-  another configured server or claude.ai connector has the same URL. A successful
-  login does not prove that this particular plugin namespace is exposed. Do not
-  ask the user to sign in again without an authentication error, or silently
-  substitute a different connection/account. For private qualification, isolate
-  unrelated connectors in a session-scoped test, preserving saved configuration;
-  record the exact connection used. Follow the client's official MCP guidance:
-  https://code.claude.com/docs/en/mcp. For a genuinely unconfigured connection use
-  https://netconverter.ai/mcp.html#connect, then verify its tool catalog.
-- **"MCP not enabled" / access not granted / 403.** The account has no MCP
-  access, or the credential does not allow that operation. Only the user's
-  NetConverter administrator can change this. Stop.
-- **The client's sign-in is refused.** The client is not configured the way
-  https://netconverter.ai/mcp.html describes. Follow that page; do not invent
-  a workaround.
-- **Organization ambiguity.** If the user belongs to several organizations and
-  access is refused, they should switch organization in the NetConverter
-  portal and retry.
+Check whether the bundled NetConverter connection is enabled in Claude.
+Use Claude’s OAuth sign-in only when authentication is required. Never read
+local secrets or request them in chat. For a refusal, stop and ask the user
+to verify the selected organization and access with their administrator.
+Keep the same connection and account.
 
 ## Tools present but refusing
 
-- **ChatGPT still exposes an older tool schema after reconnecting.** OAuth
-  reconnection and tool-catalog refresh are separate. For a developer-owned
-  custom plugin, open its ChatGPT plugin settings and use **Refresh tools**
-  ("Load the latest tools from the app's MCP server"), then start a fresh
-  conversation. Verify the schema in that conversation: bounded decision reads
-  expose `view`, `section`, `cursor` and `expected_sha256`. Do not assume refresh
-  succeeded from sign-in alone. If that control is unavailable, ask the plugin
-  owner to refresh its registered tools; retain the compatibility gap until the
-  new schema and a bounded read are observed. Never substitute full YAML or
-  change Clerk, MFA, disclosure or tenant permissions to solve stale metadata.
-- **A filename is known but no prescan exists.** Check the source location first.
-  Use local workspace discovery plus `submit_file(job_type="prescan")`, or hosted
-  uploaded-file discovery plus `start_prescan`, when exposed. Do not require a
-  manual UI prescan solely because the user supplied a filename. If neither entry
-  is available, explain the connection/upgrade gap and supported alternative.
-- **Only some artifacts downloaded.** Preserve their verified receipts. Follow
-  a returned workbook `export_reference` after its retry interval when supported;
-  do not rerun the migration. Missing export identity or an ambiguous preparation
-  outcome requires reconciliation before another prepare.
+- **No prescan yet.** If exposed, use `list_source_files` to identify an authorized upload and `start_prescan` with the selected file ID. Otherwise use the NetConverter web app.
+- **Missing artifacts.** Check the selected job in the authenticated web app. Preserve any verified receipts and do not rerun the migration.
 
 - **Write or guided tools missing, or refused as disabled.** Tool absence alone
   does not establish a tenant denial. Discover the exact current tools and call
-  `get_account` (plus bridge `account` when available). Compare the write gate,
+  `get_account`. Compare the write gate,
   policy lookup status, view and approval capability. If account writes are enabled
   but the client catalog is stale, refresh that connection's tools using its
   supported control, then rediscover once. Retain the existing job and revision;
   reconcile an uncertain write before retrying it. If ordinary submission is
   supported and portal review is disabled, finish choices and approval in chat,
-  then continue through `submit_conversion`, results and downloads. If policy is
+  then continue through `submit_conversion`, results and authorized web downloads. If policy is
   unavailable, report service recovery; do not invent a missing tenant grant.
   Only an actual disabled/unsupported contract or unresolved compatibility gap
   warrants the supported editor/upgrade alternative. Never widen a view, change
@@ -66,7 +34,7 @@ https://netconverter.ai/docs/troubleshooting.html.
   authorization covering that exact upload before retrying. Reuse an explicit
   authorization already given; never manufacture a token or answer a human
   approval ceremony yourself. A decline is final. A server-approved conversion
-  receipt does not require a repeated bridge queue prompt for the same request.
+  receipt does not require a repeated confirmation prompt for the same request.
 - **Invalid arguments.** Re-read the tool's schema from the server. Remove
   fields you guessed. Do not invent vendor codes.
 - **Local dispatch error such as `TypeError: ... is not a function`.** This

@@ -137,7 +137,7 @@ or permission to change devices. Use the existing guided-decision workflow to
 persist authorized operations, validate that stored revision and obtain the exact
 server human review where required. Its receipt authorizes the bound backend
 submission, not a change window or proof of traffic acceptance. Do not add another
-bridge approval prompt for the unchanged, already approved request.
+approval prompt for the unchanged, already approved request.
 
 For validation or optimization, use the current job's accepted submission/options
 schema and report contract. Do not promise editable analysis-job YAML or apply a

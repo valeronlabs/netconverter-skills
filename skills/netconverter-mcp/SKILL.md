@@ -8,7 +8,7 @@ metadata:
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.12` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.13` (generated release identity).
 
 # NetConverter customer workflow
 
@@ -142,6 +142,14 @@ uploaded server record. With an explicitly selected file and supported path,
 `start_prescan` takes `file_id`, `source_vendor`, `target_vendor`, `device_type`
 and one stable `idempotency_key`. This starts analysis; conversion follows review.
 Reuse existing authorization for those exact facts and retain the returned job id.
+Where advertised, hosted `start_job` starts a `prescan`, `convert`, `validate` or
+`optimize` job from a selected `file_id` with the confirmed source, job type,
+device type and one stable `idempotency_key`. Prescan and convert also take the
+target; validate and optimize omit it; IOS-XE conversion needs the exact target
+model and version. It needs the account's write permission, is unavailable in
+strict view and accepts no decision document or configuration text.
+A direct `convert` is not a substitute for a requested guided migration
+without the user's agreement; start that with a prescan.
 If this entrypoint is absent, disclose the specific gap and offer an available
 Terminal upload or authenticated app workflow. Do not demand manual prescan before
 checking the connected entry tools, or count a fallback as a hosted upload pass.
@@ -166,8 +174,9 @@ jobs only; do not depend on implicit selection across sessions.
 
 ## Validation and optimization
 
-Use `submit_file` with the requested `validate` or `optimize` job type only when
-its live schema and account support it. Send only options accepted for that job
+Use `submit_file` with the requested `validate` or `optimize` job type, or
+hosted `start_job` with a selected `file_id`, only when its live schema and
+account support it. Send only options accepted for that job
 type; a conversion option is not automatically an analysis setting. Review the
 resulting job's bounded report and distinguish findings, proposed improvements
 and verified effects. A recommendation is not an applied change.
@@ -218,7 +227,10 @@ Do not relabel analysis as conversion or queue new work merely to obtain YAML.
    is read-only, not approval and not proof of emitted behavior.
 5. After authorization and verification that its reply excludes bulk documents,
    call `propose_operations` with those exact changes and `base_sha256`. Inspect
-   its bounded diff and revision. Older proposal replies can include the complete
+   its bounded diff and revision. Migration YAML 3.1.0 requires this hash.
+   Preserve explicit choices, including false, and surface differences from
+   organization defaults for review. Deterministic refusals still apply.
+   Older proposal replies can include the complete
    document; do not use them for this workflow. On stale SHA, use the verified
    bounded read to reconcile, or pause for the supported editor if unavailable;
    do not silently overwrite or replay an old choice.
@@ -349,9 +361,13 @@ routing and manager inheritance gaps must remain visible.
 
 ## Knowledge questions
 
-Use `kb_search`, then `kb_explain` or `vendor_capability_lookup` with the
-explicit device role when relevant. Keep customer identifiers and secrets out of
-queries. Cite returned authoritative references and state strong/weak/none coverage
+For a how-to, mapping or best-practice question, call hosted `migration_guide`
+first where the connection advertises it; no job is needed. Ask in words, bound it
+with the source vendor, target vendor and device type when known, and report its
+`not_covered` list as returned. To find documents or explain one feature, or where
+`migration_guide` is absent, use `kb_search`, then `kb_explain` or
+`vendor_capability_lookup` with the explicit device role when relevant. Keep
+customer identifiers and secrets out of queries. Cite returned authoritative references and state strong/weak/none coverage
 as returned. Weak is partial evidence; none is no supporting answer. Do not fill
 a gap with an invented mapping. For the customer's actual job, use its evidence.
 

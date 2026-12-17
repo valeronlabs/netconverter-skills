@@ -77,6 +77,19 @@ operation contract and current validation; honor an actual `decision_required`
 refusal and any explicit required unresolved choice. An optional row alone is not
 such a refusal, and a clipped or missing value is not evidence that cleanup is off.
 
+## Migration YAML 3.1.0
+
+Use the returned migration profile and supported path. A JunOS switch to Nexus
+preview has profile `datacenter` and device type `switch`. Its best possible
+status is `NEEDS_REVIEW`. Offer `interfaces.port_map` on router or switch
+paths only when the live catalog offers it. Use source port names from the
+bounded inventory. Leave optional mappings alone unless the engineer chooses
+them. A KB suggestion or organization preference does not authorize an edit.
+Preserve explicit choices and flag conflicts, including explicit false values.
+Respect deterministic blocks. Never convert a saved 2.x or 3.0 file by editing
+its version string. For 3.1.0 the current base hash is required. On a changed
+policy, rerun the prescan and review the new decisions before seeking approval.
+
 ## Persist, validate, then approve the exact submission
 
 After verifying the separate proposal and validation response contracts above,

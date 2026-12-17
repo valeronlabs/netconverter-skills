@@ -6,13 +6,7 @@ The checklist and collection guidance can also be installed separately without a
 
 ## Get started
 
-For a private candidate, verify `netconverter-marketplace.zip` against its
-`SHA256SUMS.txt` and extract it into a new folder. Add that folder as a local
-marketplace and install `network-migration@netconverter`. Check the bundled
-VERSION before testing. The public repository may still contain an earlier release.
-
-When the public repository’s default branch carries the version you want,
-install it in Claude Code 2.1.275 or later with
+Install it in Claude Code 2.1.275 or later with
 `/plugin install network-migration --marketplace valeronlabs/netconverter-skills`.
 For other supported clients, use the [installation guide](https://netconverter.ai/skills/install.html).
 Start a fresh conversation after enabling the plugin.
@@ -22,10 +16,9 @@ of how a feature maps to your target. Job access depends on your account and the
 enabled by your administrator. Review any proposed changes before approving them.
 
 Never paste passwords, API keys or configuration files into chat.
-The hosted connection cannot browse your computer. To work with a local file,
-install NetConverter Terminal separately and choose an authorized workspace with
-`netconverter mcp --workspace "/absolute/customer-folder"`. Confirm each selected
-upload. Installing this plugin grants no upload permission and deploys nothing to devices.
+Use the bundled NetConverter connection and sign in through OAuth.
+For local files, use the NetConverter web app to upload only an authorized
+file. This plugin cannot browse your computer or deploy changes to devices.
 
 Claude clients that support agents can use the Migration Architect and Evidence Reviewer
 for planning and review. Agents cannot grant permissions or approve changes.
@@ -42,5 +35,4 @@ customer files and credentials.
 [Support](https://netconverter.ai/support.html) ·
 [Privacy](https://netconverter.ai/privacy.html) ·
 [Terms](https://netconverter.ai/terms.html) ·
-[Toolkit source](https://github.com/valeronlabs/netconverter-skills) ·
-[Terminal downloads](https://github.com/valeronlabs/netconverter-terminal)
+[Toolkit source](https://github.com/valeronlabs/netconverter-skills)

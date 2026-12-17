@@ -52,9 +52,7 @@ not defaults that can be assumed on an older server.
   reconciliation. Never alter a cursor or combine different document identities.
   A descriptor is not the complete value. Follow its bounded read reference or
   use the authenticated editor if further model-safe detail is unavailable.
-- `include_yaml=true` is refused by the candidate contract. Keep explicit file
-  requests in the supported `download` transport; do not open the saved body in
-  the model. This does not make `include_yaml=False` safe on the older contract.
+- `include_yaml=true` is refused by the candidate contract. For full files use the authenticated web app and keep file contents out of chat. This does not make `include_yaml=False` safe on the older contract.
 
 When its bounds are confirmed, `list_operations` supplies a catalog rather than
 a paged document. It supports a `family` filter when advertised, not invented
@@ -76,6 +74,19 @@ write just to clear an applicable row. Identify required choices from the live
 operation contract and current validation; honor an actual `decision_required`
 refusal and any explicit required unresolved choice. An optional row alone is not
 such a refusal, and a clipped or missing value is not evidence that cleanup is off.
+
+## Migration YAML 3.1.0
+
+Use the returned migration profile and supported path. A JunOS switch to Nexus
+preview has profile `datacenter` and device type `switch`. Its best possible
+status is `NEEDS_REVIEW`. Offer `interfaces.port_map` on router or switch
+paths only when the live catalog offers it. Use source port names from the
+bounded inventory. Leave optional mappings alone unless the engineer chooses
+them. A KB suggestion or organization preference does not authorize an edit.
+Preserve explicit choices and flag conflicts, including explicit false values.
+Respect deterministic blocks. Never convert a saved 2.x or 3.0 file by editing
+its version string. For 3.1.0 the current base hash is required. On a changed
+policy, rerun the prescan and review the new decisions before seeking approval.
 
 ## Persist, validate, then approve the exact submission
 
@@ -100,9 +111,8 @@ connected schema, not the mere presence of review tools:
   submission or obtain it in chat, then call `submit_conversion(job_id, revision)`
   with only the additional fields advertised and needed for that request. Do not
   add receipt fields or an idempotency field merely to resemble the review flow;
-  some bridges treat any such field as a receipt-shaped request. A native client
-  confirmation remains the human's action. Continue waiting, evidence review and
-  supported downloads in MCP; do not hand off to Studio for ordinary approval.
+  some clients treat any such field as a receipt-shaped request. A native client
+  confirmation remains the human's action. Continue waiting and reviewing evidence in MCP. For downloads use the web app. Do not hand off to Studio for ordinary approval.
 - When the account enables independent approval, a receipt exists for this work,
   or the server returns `approval_required`, use the exact server review flow
   below. Chat agreement cannot replace the receipt.
@@ -138,7 +148,7 @@ A consumed receipt describes its existing job, not authority for another run.
 An older ordinary confirmation flow is usable only where the live backend
 explicitly allows it. Never drop approval fields on a receipt-shaped request, use a local
 confirmation as a substitute, or omit the receipt after `approval_required`.
-If the bridge cannot forward the advertised receipt, explain the client upgrade
+If the client cannot forward the advertised receipt, explain the client upgrade
 gap or use the supported human workflow. Do not raise exposure to make it work.
 
 ## Map an existing job

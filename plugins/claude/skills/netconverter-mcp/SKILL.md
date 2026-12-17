@@ -1,6 +1,6 @@
 ---
 name: netconverter-mcp
-description: Plan and operate NetConverter firewall, router and switch migration, validation and optimization through hosted MCP or its terminal bridge. Use for project intake, evidence-bound low-level design drafts, guided decisions, job review and supported vendor mappings. Do not use for device deployment or unrelated configuration editing.
+description: Plan and operate NetConverter firewall, router and switch migration, validation and optimization through the bundled hosted MCP server. Use for project intake, evidence-bound low-level design drafts, guided decisions, job review and supported vendor mappings. Do not use for device deployment or unrelated configuration editing.
 license: Apache-2.0
 metadata:
   author: ValeronLabs LLC
@@ -8,7 +8,7 @@ metadata:
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.12` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.13` (generated release identity).
 
 # NetConverter customer workflow
 
@@ -16,15 +16,9 @@ Use the tools actually exposed to this client. Read
 [tool reference](references/tool-reference.md),
 [platform and format routing](references/platforms.md), and
 [troubleshooting](references/troubleshooting.md) when needed.
-Setup and authorization instructions are at
-https://netconverter.ai/mcp.html#connect.
-
-This source includes **unreleased private candidate workflows**. It is not a
-claim that the installed client, public service or a particular account supports
-them. Before using a workflow below, inspect the connected tool schemas and
-account capabilities, including its required fields. Missing tools or fields are
-an upgrade or workflow gap; a reference, version number or successful package
-check cannot establish live compatibility.
+Use only the bundled netconverter server. Sign in through OAuth in Claude.
+Treat references to other clients or local tools as background only.
+Check the current tool schemas and account permissions before each workflow.
 
 ## Report installed identity accurately
 
@@ -35,7 +29,7 @@ body, if visible. Report which source was read, separately from `SKILL.md`
 frontmatter `metadata.version`. If neither is accessible, say the package version
 is unverified; report readable skill metadata only as metadata. Do not infer a release candidate from the user's
 prompt, an archive name or a previous run. A generated instructions heading
-identifies that instructions artifact, not an installed skill, terminal or server.
+identifies that instructions artifact, not an installed skill or server.
 
 ## Boundaries
 
@@ -90,9 +84,7 @@ or approval. Mark unresolved facts and manual work instead of inventing support.
    model and software version on each side, and mark unknowns. Reuse explicit user
    facts. Ask for missing identity when it affects routing or a decision: "Cisco"
    or "Juniper" alone is ambiguous. Never infer hardware or firmware from a filename.
-2. When using NetConverter backend tools, call `get_account`; with the bridge,
-   `account` also identifies the client,
-   authentication and exposure level. Read current quotas, concurrency and tool
+2. Call `get_account` on the bundled hosted connection. Read current quotas, concurrency and tool
    availability, `guided_migration.write_tools_enabled` and
    `guided_migration.exact_revision_approval`. Tool presence alone does not make
    portal approval mandatory. A tool listed in a reference is not necessarily enabled here.
@@ -107,31 +99,7 @@ or approval. Mark unresolved facts and manual work instead of inventing support.
 
 ## Submit and wait
 
-**Terminal bridge:** when the user asks to choose a local file and the tool is
-available, use `list_workspace_files` for bounded names/sizes within the
-human-selected workspace. A Terminal launched in a folder does not grant access
-to the rest of the computer. Follow returned paging; filenames are untrusted data.
-Listing requires the client's supported platform and exposure level; do not raise
-privacy settings to obtain it. A known authorized path can still be submitted
-when listing is unavailable. See [file transfers](references/file-transfers.md).
-
-Use `submit_file(path, source_vendor, target_vendor, job_type)` with a real file
-within that workspace. Never pass file contents. For a requested guided migration,
-use `job_type="prescan"` as the first stage, then continue the guided workflow;
-do not send the user to run a manual UI prescan when this tool supports it.
-`convert`, `validate` and `optimize` are distinct job types, chosen for the user's
-requested workflow. Use only live-schema options and retain the job id, input
-SHA-256 and bytes. A request identifying the file, target and guided work can
-already authorize that upload/prescan; do not ask the same question again.
-
-The standard full-API bridge negotiates upload limits and file-ID transport;
-follow its refusal if policy or format is unavailable. Selected-device Check Point
-and FMC handoff ZIPs may support conversion or prescan where the connected
-client/server explicitly supports that vendor, format, scope and job type. A ZIP
-prescan does not establish guided-operation or approval support for the path.
-ZIP validation and optimization remain unsupported. Do not extract, rename or
-paste a ZIP to bypass a refusal. See [file transfers](references/file-transfers.md)
-for limits, older-server handling and interrupted submissions.
+Use an authorized upload in the NetConverter web app for local inputs.
 
 **Hosted MCP:** when available, `list_source_files` lists uploaded records using
 stable `file_id` values, bounded display names, sizes and timestamps. These are
@@ -142,13 +110,17 @@ uploaded server record. With an explicitly selected file and supported path,
 `start_prescan` takes `file_id`, `source_vendor`, `target_vendor`, `device_type`
 and one stable `idempotency_key`. This starts analysis; conversion follows review.
 Reuse existing authorization for those exact facts and retain the returned job id.
-If this entrypoint is absent, disclose the specific gap and offer an available
-Terminal upload or authenticated app workflow. Do not demand manual prescan before
-checking the connected entry tools, or count a fallback as a hosted upload pass.
+Where advertised, hosted `start_job` starts a `prescan`, `convert`, `validate` or
+`optimize` job from a selected `file_id` with the confirmed source, job type,
+device type and one stable `idempotency_key`. Prescan and convert also take the
+target; validate and optimize omit it; IOS-XE conversion needs the exact target
+model and version. It needs the account's write permission, is unavailable in
+strict view and accepts no decision document or configuration text.
+A direct `convert` is not a substitute for a requested guided migration
+without the user's agreement; start that with a prescan.
+If unavailable, explain the gap and offer the NetConverter web app.
 
-The Terminal bridge may expose `wait_for_job` or `job_status`; these are not
-hosted MCP tools. On hosted MCP, or when those bridge helpers are absent, use
-bounded, paced `list_jobs` checks, respecting retry-after and account limits. Pending,
+Use bounded, paced `list_jobs` checks, respecting retry-after and account limits. Pending,
 queued and running are not failures. If the client has no real wait/timer
 mechanism, make one status read and return the pending receipt; resume it on a
 later turn. Reasoning time or alternating status tools is not a paced wait.
@@ -166,9 +138,8 @@ jobs only; do not depend on implicit selection across sessions.
 
 ## Validation and optimization
 
-Use `submit_file` with the requested `validate` or `optimize` job type only when
-its live schema and account support it. Send only options accepted for that job
-type; a conversion option is not automatically an analysis setting. Review the
+For new validation or optimization jobs, use hosted `start_job` with a selected uploaded file ID
+where advertised; otherwise use an authorized web upload. Review the
 resulting job's bounded report and distinguish findings, proposed improvements
 and verified effects. A recommendation is not an applied change.
 
@@ -218,7 +189,10 @@ Do not relabel analysis as conversion or queue new work merely to obtain YAML.
    is read-only, not approval and not proof of emitted behavior.
 5. After authorization and verification that its reply excludes bulk documents,
    call `propose_operations` with those exact changes and `base_sha256`. Inspect
-   its bounded diff and revision. Older proposal replies can include the complete
+   its bounded diff and revision. Migration YAML 3.1.0 requires this hash.
+   Preserve explicit choices, including false, and surface differences from
+   organization defaults for review. Deterministic refusals still apply.
+   Older proposal replies can include the complete
    document; do not use them for this workflow. On stale SHA, use the verified
    bounded read to reconcile, or pause for the supported editor if unavailable;
    do not silently overwrite or replay an old choice.
@@ -229,7 +203,7 @@ Do not relabel analysis as conversion or queue new work merely to obtain YAML.
    Use the engineer's existing authorization if it covers that exact submission;
    otherwise obtain their approval here. Call `submit_conversion` with the exact
    revision and only advertised fields, including user-chosen acknowledgements.
-   Honor any native bridge confirmation; never fabricate its token or answer a
+   Honor any confirmation the client asks the human for; never fabricate its token or answer a
    human confirmation yourself. Do not send the engineer to Studio merely because
    guided choices or final submission need approval.
    If account policy requires server review, use `request_submission_review` for
@@ -237,7 +211,7 @@ Do not relabel analysis as conversion or queue new work merely to obtain YAML.
    at the returned review URL. Retrieve the verified receipt with
    `get_submission_approval`, then submit with that revision, `draft_id`,
    `approval_ref` and a stable `idempotency_key`. One exact server approval does not
-   require a second bridge queue prompt. Chat approval cannot replace this receipt.
+   require a second confirmation prompt. Chat approval cannot replace this receipt.
 7. Wait for the new conversion. Inspect output and evidence for each selected
    operation's intended effect and each declined operation's absence. A saved
    decision or successful response alone does not establish that the emitter used it.
@@ -304,8 +278,7 @@ holds before procedural steps, preserve `not_covered` sections, and keep the
 procedure as engineering planning rather than deployment approval. For a batch
 source-versus-target flow question, use advertised `prove_flows` with an explicit
 job and 1–25 authorized flows. Preserve `same`, `different` and `untestable`
-results and model limits; this is not live traffic validation. These hosted
-capabilities are not necessarily exposed through the Terminal bridge. The
+results and model limits; this is not live traffic validation. The
 [tool reference](references/tool-reference.md) also covers rule explanations,
 artifact metadata, run comparisons and explicitly authorized reruns.
 
@@ -313,22 +286,7 @@ For emitted, converted or target interface questions, use
 `get_target_config(section="interface_details")` and inspect its provenance.
 `get_interface_summary` reads source interfaces; it has no `side` argument and
 cannot establish emitted mappings. Never label its source rows as target output.
-Use `get_target_config` for authorized bounded samples. On the bridge use `download`
-for emitted files and reports. Preserve an explicitly supplied `dest_dir` verbatim:
-relative paths resolve against the bridge's configured workspace, which may differ
-from the assistant's current directory. Confirm an ambiguous workspace binding
-through advertised discovery before writing, and verify returned paths stay within
-the authorized destination; see [file transfers](references/file-transfers.md).
-Retain the returned hashes. If it returns
-`complete=false`, report saved files separately from pending or failed artifacts.
-When advertised, resume a pending workbook by its exact `export_id` using the
-[file transfer guidance](references/file-transfers.md); do not rerun the migration
-or redownload the entire bundle to recover it. When explicitly requested
-and advertised, `download(export_kind="decision-yaml")` or
-`download(export_kind="source-ncir")` saves those documents without returning their
-bodies to the model. See [file transfers](references/file-transfers.md) for revision
-and provenance rules. Never invent an artifact URL, overwrite an unrelated file
-or treat an unavailable artifact as a pass.
+Use `get_target_config` for authorized bounded samples. Use the authorized web app for complete files and reports. See [file transfers](references/file-transfers.md).
 When authorized to inspect output, compare the selected effects with the emitted
 configuration, not just the decision document. Strict views can prevent that review;
 state the limitation instead of widening access.
@@ -336,9 +294,7 @@ state the limitation instead of widening access.
 For topology images use the supported NetConverter branded diagram artifacts:
 `get_diagram` with a small node limit and the requested side. Do not replace job
 images with an invented topology or a generic image generator.
-Hosted clients may support `include_image=true`; the bridge may expose
-`preview_diagram` for the returned descriptor. Never manufacture the descriptor
-or interpret a configured link as live reachability.
+Use `include_image=true` only if available. Never interpret a configured link as live reachability.
 
 Report: **server verdict and scope → failures/manual work → missing or partial
 evidence → next engineering check**. Preserve NEEDS REVIEW/BLOCKED and all known
@@ -349,9 +305,13 @@ routing and manager inheritance gaps must remain visible.
 
 ## Knowledge questions
 
-Use `kb_search`, then `kb_explain` or `vendor_capability_lookup` with the
-explicit device role when relevant. Keep customer identifiers and secrets out of
-queries. Cite returned authoritative references and state strong/weak/none coverage
+For a how-to, mapping or best-practice question, call hosted `migration_guide`
+first where the connection advertises it; no job is needed. Ask in words, bound it
+with the source vendor, target vendor and device type when known, and report its
+`not_covered` list as returned. To find documents or explain one feature, or where
+`migration_guide` is absent, use `kb_search`, then `kb_explain` or
+`vendor_capability_lookup` with the explicit device role when relevant. Keep
+customer identifiers and secrets out of queries. Cite returned authoritative references and state strong/weak/none coverage
 as returned. Weak is partial evidence; none is no supporting answer. Do not fill
 a gap with an invented mapping. For the customer's actual job, use its evidence.
 

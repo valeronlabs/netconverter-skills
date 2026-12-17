@@ -1,5 +1,5 @@
 <!-- Generated from netconverter-mcp; edit the versioned skill, then regenerate. -->
-# NetConverter assistant instructions — 1.0.0-rc.12
+# NetConverter assistant instructions — 1.0.0-rc.13
 
 Merge this reviewed block into existing instructions; never replace the whole file.
 
@@ -136,6 +136,14 @@ uploaded server record. With an explicitly selected file and supported path,
 `start_prescan` takes `file_id`, `source_vendor`, `target_vendor`, `device_type`
 and one stable `idempotency_key`. This starts analysis; conversion follows review.
 Reuse existing authorization for those exact facts and retain the returned job id.
+Where advertised, hosted `start_job` starts a `prescan`, `convert`, `validate` or
+`optimize` job from a selected `file_id` with the confirmed source, job type,
+device type and one stable `idempotency_key`. Prescan and convert also take the
+target; validate and optimize omit it; IOS-XE conversion needs the exact target
+model and version. It needs the account's write permission, is unavailable in
+strict view and accepts no decision document or configuration text.
+A direct `convert` is not a substitute for a requested guided migration
+without the user's agreement; start that with a prescan.
 If this entrypoint is absent, disclose the specific gap and offer an available
 Terminal upload or authenticated app workflow. Do not demand manual prescan before
 checking the connected entry tools, or count a fallback as a hosted upload pass.
@@ -160,8 +168,9 @@ jobs only; do not depend on implicit selection across sessions.
 
 ## Validation and optimization
 
-Use `submit_file` with the requested `validate` or `optimize` job type only when
-its live schema and account support it. Send only options accepted for that job
+Use `submit_file` with the requested `validate` or `optimize` job type, or
+hosted `start_job` with a selected `file_id`, only when its live schema and
+account support it. Send only options accepted for that job
 type; a conversion option is not automatically an analysis setting. Review the
 resulting job's bounded report and distinguish findings, proposed improvements
 and verified effects. A recommendation is not an applied change.
@@ -212,7 +221,10 @@ Do not relabel analysis as conversion or queue new work merely to obtain YAML.
    is read-only, not approval and not proof of emitted behavior.
 5. After authorization and verification that its reply excludes bulk documents,
    call `propose_operations` with those exact changes and `base_sha256`. Inspect
-   its bounded diff and revision. Older proposal replies can include the complete
+   its bounded diff and revision. Migration YAML 3.1.0 requires this hash.
+   Preserve explicit choices, including false, and surface differences from
+   organization defaults for review. Deterministic refusals still apply.
+   Older proposal replies can include the complete
    document; do not use them for this workflow. On stale SHA, use the verified
    bounded read to reconcile, or pause for the supported editor if unavailable;
    do not silently overwrite or replay an old choice.
@@ -343,9 +355,13 @@ routing and manager inheritance gaps must remain visible.
 
 ## Knowledge questions
 
-Use `kb_search`, then `kb_explain` or `vendor_capability_lookup` with the
-explicit device role when relevant. Keep customer identifiers and secrets out of
-queries. Cite returned authoritative references and state strong/weak/none coverage
+For a how-to, mapping or best-practice question, call hosted `migration_guide`
+first where the connection advertises it; no job is needed. Ask in words, bound it
+with the source vendor, target vendor and device type when known, and report its
+`not_covered` list as returned. To find documents or explain one feature, or where
+`migration_guide` is absent, use `kb_search`, then `kb_explain` or
+`vendor_capability_lookup` with the explicit device role when relevant. Keep
+customer identifiers and secrets out of queries. Cite returned authoritative references and state strong/weak/none coverage
 as returned. Weak is partial evidence; none is no supporting answer. Do not fill
 a gap with an invented mapping. For the customer's actual job, use its evidence.
 
@@ -729,6 +745,19 @@ operation contract and current validation; honor an actual `decision_required`
 refusal and any explicit required unresolved choice. An optional row alone is not
 such a refusal, and a clipped or missing value is not evidence that cleanup is off.
 
+## Migration YAML 3.1.0
+
+Use the returned migration profile and supported path. A JunOS switch to Nexus
+preview has profile `datacenter` and device type `switch`. Its best possible
+status is `NEEDS_REVIEW`. Offer `interfaces.port_map` on router or switch
+paths only when the live catalog offers it. Use source port names from the
+bounded inventory. Leave optional mappings alone unless the engineer chooses
+them. A KB suggestion or organization preference does not authorize an edit.
+Preserve explicit choices and flag conflicts, including explicit false values.
+Respect deterministic blocks. Never convert a saved 2.x or 3.0 file by editing
+its version string. For 3.1.0 the current base hash is required. On a changed
+policy, rerun the prescan and review the new decisions before seeking approval.
+
 ## Persist, validate, then approve the exact submission
 
 After verifying the separate proposal and validation response contracts above,
@@ -1060,7 +1089,7 @@ an old tool name alone does not establish the newer contract.
 | Access and capabilities | `get_account`; bridge `account` | Read effective view, grants and limits; no privacy escalation |
 | Discover source | bridge `list_workspace_files`; hosted `list_source_files` | Local relative paths and uploaded server file IDs are different; bounded metadata only, not format validation |
 | Start guided migration | bridge `submit_file(job_type="prescan")`; hosted `start_prescan` | Authorized path or uploaded file ID; explicit source, target and role; no manual UI prescan prerequisite when exposed |
-| Submit analysis/direct conversion | bridge `submit_file` | Workspace path only; requested job type and role-specific vendor codes |
+| Submit analysis/direct conversion | bridge `submit_file`; hosted `start_job` | Bridge: workspace path only; requested job type and role-specific vendor codes. Hosted: an uploaded `file_id` the user selected, confirmed source, job type and device role, one `idempotency_key`; it accepts no decision document, path or configuration text |
 | Wait/resume | bridge-only `wait_for_job`, `job_status`; hosted/bridge `list_jobs` | Hosted MCP has neither Terminal helper; use bounded, paced polling and retain the receipt; no blind resubmission |
 | Overview/evidence | `get_job_brief`, `get_evidence` | Page sections; preserve truncation and unknowns |
 | Why this needs review | `why_needs_review` | Use first for review holds or what to fix first; follow its named evidence sections and preserve ledger versus legacy-match basis |
@@ -1074,6 +1103,7 @@ an old tool name alone does not establish the newer contract.
 | Emitted target interfaces | `get_target_config(section="interface_details")` | Verify `source_of_truth=emitted_config`; mapped-model fallback is not emitted proof |
 | Zones | `get_zone_summary` | Use only sides and limits actually exposed by its schema |
 | Policy and NAT | `get_acl_summary`, `get_nat_summary`, `list_rules_matching` | Ordered evaluation and NAT semantics require evidence |
+| Pre-check proposed rules | hosted `check_candidate_rules` | Firewall jobs only; 1–10 candidates against the job's existing source security rules; nothing is written; `undetermined` is never no overlap; unavailable in strict view |
 | Object inventory | `get_object_summary`, `get_unused_objects`, `list_objects_with_attribute` | Unused does not automatically mean safe to delete |
 | Object uses and impact | `get_object_dependencies`, `get_dependency_chains`, `get_critical_object_impact` | Direct uses, modeled transitive chains and blast radius are distinct; retain scope and coverage |
 | Translation lineage | `get_translation_edge_summary` | `TRANSLATES_TO` evidence describes recorded source/target mappings, not equivalence |
@@ -1084,7 +1114,7 @@ an old tool name alone does not establish the newer contract.
 | Server human review | `request_submission_review`, `get_submission_approval` | Eligible accounts only; exact revision and verified server receipt; no local-confirmation substitute |
 | Mapping | `get_mapping_questions`, `validate_mapping`, `apply_mapping_answers` | Page questions and used ports when advertised; at most 200 answers per validate/apply; new conversion |
 | Diagram | `get_diagram`; bridge `preview_diagram` | Use returned descriptor; bounded nodes |
-| Knowledge | `kb_search`, `kb_explain`, `vendor_capability_lookup` | Knowledge coverage, including vendor enums, is not conversion support |
+| Knowledge | hosted `migration_guide`; `kb_search`, `kb_explain`, `vendor_capability_lookup` | `migration_guide` first for how-to questions, no job needed: cite returned documents by title and id, report `not_covered`, coverage none is no answer. Knowledge coverage, including vendor enums, is not conversion support |
 | KB/job retrieval | `search`, `fetch` | Search returns KB/job result IDs; fetch an exact returned ID, follow KB section/offset paging, preserve truncation |
 | Lower disclosure | `set_view_level` | Requested lowering only; never raise or reconnect to bypass a restriction; report returned scope and expiry |
 | Other parsed facts | `query_ir` | Bounded NCIR fallback after purpose-built tools; no arbitrary Cypher or raw GraphDB access |
