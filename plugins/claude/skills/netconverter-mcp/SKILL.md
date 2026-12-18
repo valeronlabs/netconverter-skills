@@ -8,7 +8,7 @@ metadata:
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.13` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.14` (generated release identity).
 
 # NetConverter customer workflow
 
@@ -132,7 +132,7 @@ receipt, report the outcome as unknown and resolve it before resubmission. Reuse
 an idempotency key only where the live tool supports it and only for the identical
 request; never invent an idempotency argument for another tool.
 
-Pass explicit `job_id` on each job-scoped call that accepts it. Conversion ids start `tra_`, validation
+Give an explicit `job_id` on each job-scoped call that accepts it. Conversion ids start `tra_`, validation
 `val_`, optimization `opt_`, prescan `psc_`. `select_job` binds conversion
 jobs only; do not depend on implicit selection across sessions.
 

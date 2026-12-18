@@ -1,5 +1,5 @@
 <!-- Generated from netconverter-mcp; edit the versioned skill, then regenerate. -->
-# NetConverter assistant instructions — 1.0.0-rc.13
+# NetConverter assistant instructions — 1.0.0-rc.14
 
 Merge this reviewed block into existing instructions; never replace the whole file.
 
@@ -162,7 +162,7 @@ receipt, report the outcome as unknown and resolve it before resubmission. Reuse
 an idempotency key only where the live tool supports it and only for the identical
 request; never invent an idempotency argument for another tool.
 
-Pass explicit `job_id` on each job-scoped call that accepts it. Conversion ids start `tra_`, validation
+Give an explicit `job_id` on each job-scoped call that accepts it. Conversion ids start `tra_`, validation
 `val_`, optimization `opt_`, prescan `psc_`. `select_job` binds conversion
 jobs only; do not depend on implicit selection across sessions.
 
@@ -1255,10 +1255,10 @@ https://netconverter.ai/docs/troubleshooting.html.
 - **Too many requests / daily budget reached.** Stop, tell the user, and resume
   later. Don't retry in a loop.
 - **Job not found.** Unknown, foreign and unselected jobs all look the same.
-  Re-check with `list_jobs`; pass `job_id` explicitly for non-conversion jobs.
+  Re-check with `list_jobs`; give `job_id` explicitly for non-conversion jobs.
 - **Document changed since you read it** (guided migration). Re-read with
-  `get_decision_document`, redo the change with the user, and pass the new
-  `sha256`.
+  `get_decision_document`, redo the change with the user, and use the new
+  `sha256` in the next call.
 - **Stale decision/mapping cursor.** Refresh the decision overview or restart
   mapping questions without a cursor. Keep job, view, limits and revision/hash
   consistent; never splice old pages into the refreshed result.
@@ -1279,7 +1279,7 @@ https://netconverter.ai/docs/troubleshooting.html.
 
 - **Names look like tokens / addresses look like `<ip>`.** Expected in masked
   or stricter views. Long mapping names can also be tokenized in default view.
-  Pass identifiers and option values back unchanged.
+  Use returned identifiers and option values unchanged in later calls.
 - **"Not available" for a target, report or section.** That artifact was not
   produced for this job (blocked, validate-only, unfinished). Say so.
 - **`digest_truncated`, `truncated` or `data_quality` other than `full`.** Read

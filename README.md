@@ -1,6 +1,6 @@
 # NetConverter Network Migration
 
-NetConverter — by ValeronLabs LLC. **Public prerelease 1.0.0-rc.13.**
+NetConverter — by ValeronLabs LLC. **Public prerelease 1.0.0-rc.14.**
 
 Skills for collecting network evidence, planning migrations and guiding NetConverter jobs. The collection and checklist skills work without a NetConverter account. MCP operations require an authorized account and enabled server capabilities. No device deployment is included.
 
@@ -12,13 +12,13 @@ Describe your source platform, destination and scope. Keep passwords and configu
 
 ## Choose a download
 
-[All downloads](https://github.com/valeronlabs/netconverter-skills/releases/tag/v1.0.0-rc.13) · [SHA-256 checksums](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/SHA256SUMS.txt) · [Assistant setup](https://netconverter.ai/mcp.html#clients)
+[All downloads](https://github.com/valeronlabs/netconverter-skills/releases/tag/v1.0.0-rc.14) · [SHA-256 checksums](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/SHA256SUMS.txt) · [Assistant setup](https://netconverter.ai/mcp.html#clients)
 
 | Package | Source | Download |
 |---|---|---|---|
-| Local marketplace for Claude Code and Codex | [Manifests](plugins/) | [Marketplace ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/netconverter-marketplace.zip) |
-| Claude plugin with two optional [agents](plugins/claude/agents/) | [Claude files](plugins/claude/) | [Claude ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/network-migration-claude.zip) |
-| OpenAI plugin for testing | [OpenAI files](plugins/openai/) | [OpenAI ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/network-migration-openai.zip) |
+| Local marketplace for Claude Code and Codex | [Manifests](plugins/) | [Marketplace ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/netconverter-marketplace.zip) |
+| Claude plugin with two optional [agents](plugins/claude/agents/) | [Claude files](plugins/claude/) | [Claude ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/network-migration-claude.zip) |
+| OpenAI plugin for testing | [OpenAI files](plugins/openai/) | [OpenAI ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/network-migration-openai.zip) |
 
 Find the [full skill catalog](https://netconverter.ai/skills.html) on the website. The [Terminal](https://github.com/valeronlabs/netconverter-terminal), [Local](https://github.com/valeronlabs/netconverter-local) and [Collectors](https://github.com/valeronlabs/netconverter-collectors) repositories are separate.
 
@@ -26,9 +26,9 @@ Find the [full skill catalog](https://netconverter.ai/skills.html) on the websit
 
 | Skill | Purpose | Download |
 |---|---|---|
-| [Firewall pre-migration checklist](skills/firewall-pre-migration-checklist/SKILL.md) | Scope a migration, identify missing evidence, assess risks and plan validation/cutover. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/firewall-pre-migration-checklist.zip) |
-| [Safe configuration collection](skills/safe-config-collection/SKILL.md) | Select appropriate collection methods, capture scope and supporting evidence, and disclose missing information. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/safe-config-collection.zip) |
-| [NetConverter MCP](skills/netconverter-mcp/SKILL.md) | Guide server-side migration decisions and review migration, validation and optimization evidence using hosted MCP or Terminal transport. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/netconverter-mcp.zip) |
+| [Firewall pre-migration checklist](skills/firewall-pre-migration-checklist/SKILL.md) | Scope a migration, identify missing evidence, assess risks and plan validation/cutover. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/firewall-pre-migration-checklist.zip) |
+| [Safe configuration collection](skills/safe-config-collection/SKILL.md) | Select appropriate collection methods, capture scope and supporting evidence, and disclose missing information. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/safe-config-collection.zip) |
+| [NetConverter MCP](skills/netconverter-mcp/SKILL.md) | Guide server-side migration decisions and review migration, validation and optimization evidence using hosted MCP or Terminal transport. | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/netconverter-mcp.zip) |
 
 ## Standalone migration path skills (in testing)
 
@@ -36,17 +36,17 @@ Install these individually for testing. Each uses NetConverter to guide a specif
 
 | Skill | Path | Download |
 |---|---|---|
-| [asa-to-panos](skills/asa-to-panos/SKILL.md) | Cisco ASA to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/asa-to-panos.zip) |
-| [asa-to-fortigate](skills/asa-to-fortigate/SKILL.md) | Cisco ASA to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/asa-to-fortigate.zip) |
-| [asa-to-fmc](skills/asa-to-fmc/SKILL.md) | Cisco ASA to Cisco FMC | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/asa-to-fmc.zip) |
-| [fortigate-to-panos](skills/fortigate-to-panos/SKILL.md) | Fortinet FortiGate to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/fortigate-to-panos.zip) |
-| [panos-to-fortigate](skills/panos-to-fortigate/SKILL.md) | Palo Alto PAN-OS to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/panos-to-fortigate.zip) |
-| [checkpoint-to-panos](skills/checkpoint-to-panos/SKILL.md) | Check Point to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/checkpoint-to-panos.zip) |
-| [checkpoint-to-fortigate](skills/checkpoint-to-fortigate/SKILL.md) | Check Point to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/checkpoint-to-fortigate.zip) |
-| [iosxe-to-junos](skills/iosxe-to-junos/SKILL.md) | Cisco IOS-XE to Juniper JunOS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/iosxe-to-junos.zip) |
-| [junos-to-iosxe](skills/junos-to-iosxe/SKILL.md) | Juniper JunOS to Cisco IOS-XE | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/junos-to-iosxe.zip) |
-| [iosxe-to-aruba-cx](skills/iosxe-to-aruba-cx/SKILL.md) | Cisco IOS-XE to Aruba CX | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/iosxe-to-aruba-cx.zip) |
-| [arubaos-to-aruba-cx](skills/arubaos-to-aruba-cx/SKILL.md) | ArubaOS to Aruba CX | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.13/arubaos-to-aruba-cx.zip) |
+| [asa-to-panos](skills/asa-to-panos/SKILL.md) | Cisco ASA to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/asa-to-panos.zip) |
+| [asa-to-fortigate](skills/asa-to-fortigate/SKILL.md) | Cisco ASA to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/asa-to-fortigate.zip) |
+| [asa-to-fmc](skills/asa-to-fmc/SKILL.md) | Cisco ASA to Cisco FMC | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/asa-to-fmc.zip) |
+| [fortigate-to-panos](skills/fortigate-to-panos/SKILL.md) | Fortinet FortiGate to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/fortigate-to-panos.zip) |
+| [panos-to-fortigate](skills/panos-to-fortigate/SKILL.md) | Palo Alto PAN-OS to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/panos-to-fortigate.zip) |
+| [checkpoint-to-panos](skills/checkpoint-to-panos/SKILL.md) | Check Point to Palo Alto PAN-OS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/checkpoint-to-panos.zip) |
+| [checkpoint-to-fortigate](skills/checkpoint-to-fortigate/SKILL.md) | Check Point to Fortinet FortiGate | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/checkpoint-to-fortigate.zip) |
+| [iosxe-to-junos](skills/iosxe-to-junos/SKILL.md) | Cisco IOS-XE to Juniper JunOS | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/iosxe-to-junos.zip) |
+| [junos-to-iosxe](skills/junos-to-iosxe/SKILL.md) | Juniper JunOS to Cisco IOS-XE | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/junos-to-iosxe.zip) |
+| [iosxe-to-aruba-cx](skills/iosxe-to-aruba-cx/SKILL.md) | Cisco IOS-XE to Aruba CX | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/iosxe-to-aruba-cx.zip) |
+| [arubaos-to-aruba-cx](skills/arubaos-to-aruba-cx/SKILL.md) | ArubaOS to Aruba CX | [ZIP](https://github.com/valeronlabs/netconverter-skills/releases/download/v1.0.0-rc.14/arubaos-to-aruba-cx.zip) |
 
 Status: in testing. Each was run on one client (Claude Code) with synthetic configurations against the hosted server. In those runs the asa-to-fortigate, iosxe-to-junos and junos-to-iosxe guided scenarios did not pass: a reissued file confirmation was not always shown to the user, and target details stated in chat (version, model, NAT mode) were not recorded on the job. Authenticated workflows in ChatGPT, Codex and Cursor remain unverified for this release. The Check Point paths were run for the refusal case only. Review every result before use.
 
@@ -59,7 +59,7 @@ The Claude wrapper includes **migration-architect** and **evidence-reviewer** ag
 Add this GitHub marketplace for the selected release, then install the plugin.
 
 ```sh
-claude plugin marketplace add valeronlabs/netconverter-skills#v1.0.0-rc.13
+claude plugin marketplace add valeronlabs/netconverter-skills#v1.0.0-rc.14
 claude plugin install network-migration@netconverter
 ```
 
@@ -70,7 +70,7 @@ Start a fresh session, inspect `/mcp`, then sign in through your browser for con
 For Codex CLI, add the marketplace at the release tag.
 
 ```sh
-codex plugin marketplace add valeronlabs/netconverter-skills --ref v1.0.0-rc.13
+codex plugin marketplace add valeronlabs/netconverter-skills --ref v1.0.0-rc.14
 codex plugin add network-migration@netconverter
 ```
 
@@ -81,7 +81,7 @@ Directory approval and sign-in on this version remain unverified.
 
 ### Downloads and standalone skills
 
-Choose the [1.0.0-rc.13 release](https://github.com/valeronlabs/netconverter-skills/releases/tag/v1.0.0-rc.13).
+Choose the [1.0.0-rc.14 release](https://github.com/valeronlabs/netconverter-skills/releases/tag/v1.0.0-rc.14).
 Verify the archive against SHA256SUMS.txt from that release before extracting.
 
 - For a single skill, extract its ZIP and copy the whole folder into
@@ -125,6 +125,6 @@ Source interface inventory is not emitted target configuration. Use the availabl
 
 ## Provenance
 
-Customer files here are exported from the allowlisted 1.0.0-rc.13 artifacts. Private qualification traces, internal test identities, experimental candidates and Git history are excluded. Release assets remain byte-for-byte unchanged from source commit f0f422d27874cba386b7a3f20099aa755c1760d6. The original release-manifest.json records build-time candidate status. This repository and GitHub prerelease record the later owner-approved public distribution. SHA256SUMS.txt covers release downloads, not GitHub's automatic source ZIP.
+Customer files here are exported from the allowlisted 1.0.0-rc.14 artifacts. Private qualification traces, internal test identities, experimental candidates and Git history are excluded. Release assets remain byte-for-byte unchanged from source commit a237cfd45fc4dc50bee28d974a4f96a49dbe2b91. The original release-manifest.json records build-time candidate status. This repository and GitHub prerelease record the later owner-approved public distribution. SHA256SUMS.txt covers release downloads, not GitHub's automatic source ZIP.
 
 [Privacy](https://netconverter.ai/privacy.html) · [Terms](https://netconverter.ai/terms.html) · [LICENSE](LICENSE) · [NOTICE](NOTICE)
