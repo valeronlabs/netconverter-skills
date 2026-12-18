@@ -8,7 +8,7 @@ metadata:
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.14` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.15` (generated release identity).
 
 # Juniper Junos to Cisco IOS-XE
 
