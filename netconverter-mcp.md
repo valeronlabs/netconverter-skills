@@ -1,5 +1,5 @@
 <!-- Generated from netconverter-mcp; edit the versioned skill, then regenerate. -->
-# NetConverter assistant instructions — 1.0.0-rc.16
+# NetConverter assistant instructions — 1.0.0-rc.17
 
 Merge this reviewed block into existing instructions; never replace the whole file.
 
