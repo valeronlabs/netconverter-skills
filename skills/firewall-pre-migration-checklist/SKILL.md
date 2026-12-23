@@ -4,13 +4,13 @@ description: Builds a vendor-pair pre-migration checklist for firewall cutovers 
 license: Apache-2.0
 metadata:
   author: ValeronLabs LLC
-  version: "1.0.0"
+  version: "1.0.1"
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.15` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.16` (generated release identity).
 
-# Firewall pre-migration checklist
+# Firewall Migration Readiness Checklist
 
 Produce a concrete, vendor-pair checklist an engineer can complete before any conversion or cutover. The skill inventories what exists today, flags concept mismatches, and lists items that always need a human decision. It does not convert configuration or score a design.
 

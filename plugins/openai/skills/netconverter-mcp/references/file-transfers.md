@@ -1,6 +1,6 @@
 # File transfer without bulk model content
 
-These unreleased candidate behaviors require the connected tool's live schema
+These workflows depend on the connected tool's live schema
 and supported client/server capabilities. A schema fixture or local test is not
 proof of a deployed service or accepted customer package. The standard full-API
 bridge, Quick pilot and restricted guided pilot have different contracts.
@@ -11,7 +11,7 @@ With a supported local MCP connection, `list_workspace_files(folder=".")` lists
 one bounded, nonrecursive page within Terminal's configured workspace. Enter an
 explicit returned relative directory to inspect that directory; keep its opaque
 cursor with the same folder. Directory changes or cursor expiry require a fresh
-listing. The private candidate supports POSIX listing only and requires the
+listing. Listing works on POSIX systems only and requires the
 human-selected `full` exposure level because names can contain sensitive data.
 The assistant must not enable that level. Hidden client state, unsafe links and
 names that cannot be returned safely are excluded; disclose exclusions rather
@@ -38,15 +38,25 @@ the client's legacy 5 MiB inline fallback. Other policy failures stop submission
 Quick uses its own smaller allowance. Do not select it to evade a refusal.
 
 Native input must be nonempty UTF-8 text without NUL bytes. Opaque ZIP transport
-requires file-ID support. Use `job_type="convert"` or `job_type="prescan"` only
-where the connected client/server supports that job type for the selected-device
-handoff: Check Point gateway/cluster or FMC device snapshot, with its required
+requires file-ID support. Submit a selected-device package only for a job type the
+connected client/server supports for it, with its required
 manifest, capture evidence and manager scope. An older bridge or server may
 support conversion only; respect that refusal and explain the upgrade/workflow
 gap. A random ZIP, raw manager export, or transport test does not establish a
-supported migration. ZIPs remain refused for validate, optimize, Quick and legacy
-inline upload. After a supported ZIP prescan completes, discover that path's
-operations and review contract; unsupported or missing guided steps remain gaps.
+supported migration.
+
+| Package | The server accepts | Terminal 0.8.12 sends |
+|---|---|---|
+| Check Point gateway or cluster handoff | prescan, convert | prescan, convert |
+| Cisco FMC selected device (preview) | prescan, convert, validate, optimize | prescan, convert |
+| Panorama selected device (firewall role) | prescan, validate, optimize | none of these |
+
+Any other ZIP is refused for prescan, validate and optimize. Quick and legacy
+inline upload refuse every ZIP. When the server accepts a job type that the bridge
+does not send, the user uploads the package to NetConverter; use hosted
+`start_job` with its `file_id` where advertised, or the web app. After a supported
+ZIP prescan completes, discover that path's operations and review contract;
+unsupported or missing guided steps remain gaps.
 A direct conversion cannot stand in for a guided pass. Keep collection and
 selected-device/manager scope intact.
 
@@ -54,7 +64,7 @@ The model receives job identity, status, source SHA-256 and byte count, not file
 contents. On an ambiguous standard-bridge submission, retry only the same path,
 settings, account and server through its saved receipt. It reuses the original
 upload and request key; changed work must not replace an unresolved request.
-Pending retries have a bounded window (23 hours in this candidate). An expired
+Pending retries have a bounded window (23 hours at present). An expired
 or invalid receipt requires reconciliation, not an automatically new key. An
 identical completed request may return its original job with `replayed: true`.
 Use an advertised rerun workflow when the user actually wants a new run.

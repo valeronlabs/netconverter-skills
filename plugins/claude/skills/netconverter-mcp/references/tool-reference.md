@@ -3,9 +3,28 @@
 The connected client's current tool schemas govern arguments. This is a task map,
 not a promise that every account exposes every tool. Public reference:
 https://netconverter.ai/docs/mcp-tools.html.
-The receipt, paging and explicit document-file workflows in this source are
-private candidates. Verify the live tools **and their fields** before calling;
+The receipt, paging and explicit document-file workflows depend on your account,
+client version and server. Verify the live tools **and their fields** before calling;
 an old tool name alone does not establish the newer contract.
+
+For a tool count mismatch, compare names from the current session's
+`tools/list` with the catalog and the effective view and grants. Write
+access alone cannot establish portal approval eligibility. The two review tools,
+`request_submission_review` and `get_submission_approval`, and `save_document`
+can be hidden by separate controls. Never infer the missing tools from a count,
+request greater access, or replace a required approval with chat consent.
+
+For an audit export, the administrator of a dedicated tenant asks NetConverter to
+issue an API key with the `read:audit` scope. The administrator then
+runs the request outside the assistant:
+`GET https://api.netconverter.ai/external/v1/audit/mcp-tool-calls` with `from` and
+`to` dates (YYYY-MM-DD, at most 92 days per request) and `format` set to `csv` or
+`json`. One reply holds 1,000 rows unless `limit` asks for up to 5,000. While a
+reply returns `data.next_after_id` (for CSV, the `X-Next-After-Id` response header),
+more rows can follow: repeat the request with `after_id` set to that value. A saved
+CSV file does not show that rows are missing. An OAuth sign-in or a shared or Quick tenant key is
+refused. Keep the key out of chat. Do not open or paste the export in chat: it can
+contain user emails. The request window is not a retention promise.
 
 | Task | Tools | Important constraint |
 |---|---|---|

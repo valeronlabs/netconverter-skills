@@ -4,11 +4,11 @@ description: Use when a user is planning, converting or reviewing a move from Ju
 license: Apache-2.0
 metadata:
   author: ValeronLabs LLC
-  version: "0.1.0"
+  version: "0.1.1"
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.15` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.16` (generated release identity).
 
 # Juniper Junos to Cisco IOS-XE
 
@@ -52,7 +52,7 @@ General vendor behaviour, from public Juniper and Cisco documentation:
 
 ## Reviewing a finished job
 
-For an IOS-XE guided prescan, inspect `list_operations` and record the selected pair through `scope.iosxe_target_profile` when offered. Pass `target_model` and `target_version` together in its `parameters`. Validate and review the resulting revision before submission. Preserve the assessment revision and device-validation flag.
+For an IOS-XE guided prescan, inspect `list_operations` and record the selected pair through `scope.iosxe_target_profile` when offered. Give `target_model` and `target_version` together in its `parameters`. Validate and review the resulting revision before submission. Preserve the assessment revision and device-validation flag.
 
 For firewall filters, compare the source and target evidence for each filter family, term order, attachment and packet effect. Where the job exposes `source_term_id`, use it to follow the same logical term across revisions and any expansion into multiple target entries. Terms with the same display name can belong to different filters. Review IPv4 TTL, IPv6 hop limit, IPv6 header and ICMP selectors in their own families. An unresolved predicate, missing named policer or unsupported sharing mode needs an explicit disposition.
 

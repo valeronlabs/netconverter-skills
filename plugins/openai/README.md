@@ -1,15 +1,19 @@
 # NetConverter Network Migration
 
-Plan a firewall migration, identify missing evidence and review job findings.
-The plugin includes a pre-migration checklist, collection guidance and the NetConverter MCP workflow.
-The checklist and collection guidance can also be installed separately without a NetConverter account.
+Use the three included skills to plan and review a migration.
+
+- **Firewall Migration Readiness Checklist** helps you identify scope, evidence and cutover risks.
+- **Safe Network Configuration Collection** explains which read-only inputs to collect.
+- **Migration and Optimization with NetConverter MCP** helps you review supported paths, guidance and job findings after sign-in.
+
+The checklist and collection guide also work independently without an account.
 
 ## Get started
 
-For a private candidate, verify `netconverter-marketplace.zip` against its
-`SHA256SUMS.txt` and extract it into a new folder. Add that folder as a local
-marketplace and install `network-migration@netconverter`. Check the bundled
-VERSION before testing. The public repository may still contain an earlier release.
+To install from a local marketplace, verify `netconverter-marketplace.zip` against
+the release `SHA256SUMS.txt` and extract it into a new folder. Add that folder as a
+local marketplace and install `network-migration@netconverter`. Check the bundled
+VERSION before you start.
 
 When the public repository’s default branch carries the version you want,
 install it in Claude Code 2.1.275 or later with

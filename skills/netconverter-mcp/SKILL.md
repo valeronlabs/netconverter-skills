@@ -4,13 +4,13 @@ description: Plan and operate NetConverter firewall, router and switch migration
 license: Apache-2.0
 metadata:
   author: ValeronLabs LLC
-  version: "1.0.0"
+  version: "1.0.5"
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.15` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.16` (generated release identity).
 
-# NetConverter customer workflow
+# Migration and Optimization with NetConverter MCP
 
 Use the tools actually exposed to this client. Read
 [tool reference](references/tool-reference.md),
@@ -19,9 +19,8 @@ Use the tools actually exposed to this client. Read
 Setup and authorization instructions are at
 https://netconverter.ai/mcp.html#connect.
 
-This source includes **unreleased private candidate workflows**. It is not a
-claim that the installed client, public service or a particular account supports
-them. Before using a workflow below, inspect the connected tool schemas and
+This is a prerelease. Some workflows below depend on your account, client version
+and server. Before using a workflow below, inspect the connected tool schemas and
 account capabilities, including its required fields. Missing tools or fields are
 an upgrade or workflow gap; a reference, version number or successful package
 check cannot establish live compatibility.
@@ -125,13 +124,29 @@ SHA-256 and bytes. A request identifying the file, target and guided work can
 already authorize that upload/prescan; do not ask the same question again.
 
 The standard full-API bridge negotiates upload limits and file-ID transport;
-follow its refusal if policy or format is unavailable. Selected-device Check Point
-and FMC handoff ZIPs may support conversion or prescan where the connected
-client/server explicitly supports that vendor, format, scope and job type. A ZIP
-prescan does not establish guided-operation or approval support for the path.
-ZIP validation and optimization remain unsupported. Do not extract, rename or
+follow its refusal if policy or format is unavailable. Whether a ZIP is accepted
+depends on the package and the job type:
+
+- Check Point handoff: prescan or convert, not validate or optimize.
+- Cisco FMC selected-device package (preview): prescan, convert, validate or optimize.
+- Panorama selected-device package (firewall role): prescan, validate or optimize,
+  not convert.
+- Any other ZIP is refused for prescan, validate and optimize.
+
+Terminal 0.8.12 sends a ZIP only for conversion, or for a Check Point or Cisco FMC
+prescan. For another accepted combination the user uploads the package to
+NetConverter; then use hosted `start_job` with its `file_id` where advertised, or
+the web app. A ZIP prescan does not establish guided-operation or approval support
+for the path. Do not extract, rename or
 paste a ZIP to bypass a refusal. See [file transfers](references/file-transfers.md)
 for limits, older-server handling and interrupted submissions.
+
+From Terminal 0.8.10 the bridge also asks the user before `propose_operations` and
+`request_submission_review`, as it does before an upload or a queued job. Both need
+an explicit `job_id`. If the client cannot show the question, the tool returns
+`confirmation_required` with a single-use `confirm_token`, and nothing was sent. Put
+that question to the user in chat and repeat the same call with the token only after
+their yes. The answer is not the server approval receipt.
 
 **Hosted MCP:** when available, `list_source_files` lists uploaded records using
 stable `file_id` values, bounded display names, sizes and timestamps. These are
@@ -180,6 +195,18 @@ account support it. Send only options accepted for that job
 type; a conversion option is not automatically an analysis setting. Review the
 resulting job's bounded report and distinguish findings, proposed improvements
 and verified effects. A recommendation is not an applied change.
+
+For a switch optimization, page through `get_job_brief` with
+`focus=optimization` and the returned cursor. Read each finding's
+`switch_review` when present. Report its qualification and skipped fields.
+Cite a guide only when the finding returns its `fetch_id`. The server includes
+that ID only while the published guide matches the one recorded for the job.
+Open it with `fetch` when available. `fetch` returns no revision to compare, so
+do not claim you checked one. If there is no `fetch_id` or the fetch fails,
+withhold the citation. An unknown check or empty report cannot establish
+protection.
+Require traffic counters over a stated interval, units, model, release and
+topology before drawing performance conclusions.
 
 Analysis jobs do not imply an editable decision document, YAML mutation API or
 converted target. Use decision reads/writes only where implemented for that job
@@ -361,6 +388,13 @@ routing and manager inheritance gaps must remain visible.
 
 ## Knowledge questions
 
+For switch migrations, check the source, target and device role against
+each citation, even for a strong answer. Separate administrator login from
+port authentication. When a management listener is withheld, keep a recovery
+console, review the service and routing instance, inspect actual filter
+attachments and test permitted and denied clients before cutover. A global
+SSH setting cannot prove confinement to the management network.
+
 For a how-to, mapping or best-practice question, call hosted `migration_guide`
 first where the connection advertises it; no job is needed. Ask in words, bound it
 with the source vendor, target vendor and device type when known, and report its
@@ -371,6 +405,16 @@ customer identifiers and secrets out of queries. Cite returned authoritative ref
 as returned. Weak is partial evidence; none is no supporting answer. Do not fill
 a gap with an invented mapping. For the customer's actual job, use its evidence.
 
+If a tool returns `refusal_class=kb_unavailable`, tell the user retrieval
+failed and suggest retrying later. Leave coverage and support undecided.
+If the user already has a public reference and the connection offers `fetch`,
+use that exact reference within the same access scope. A successful fetch
+establishes only what that document says. Keep unresolved decisions on hold.
+
+For feature questions, read the [platform guidance](references/platforms.md).
+Separate conversion path, feature rating and verified job output. A supported
+path alone leaves the feature unknown. For NAT/PAT, check which addresses,
+ports and zones each security policy or ACL matches before recommending a rule.
 
 When combining delegated results, preserve each result's project/job scope.
 Missing inputs in an account-independent planning exercise do not establish that

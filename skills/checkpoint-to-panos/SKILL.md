@@ -8,7 +8,7 @@ metadata:
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.15` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.16` (generated release identity).
 
 # Check Point to Palo Alto
 

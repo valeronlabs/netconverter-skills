@@ -22,10 +22,56 @@ model, firmware release, supported feature set or effective inherited policy.
 | ArubaOS switch | `aruba_os_switch` | Source only; do not confuse with CX |
 | Cisco NX-OS switch | Not a source | `cisco_nxos_switch`: target-only server preview from Junos switches; not device qualified |
 
-The published matrix distinguishes direct Cisco–Junos router support from switch
-paths through Aruba CX. Live capabilities can expose additional direct switch
-paths and format-to-format paths. Do not hide these disagreements or claim that
-an exposed path has been qualified.
+IOS-XE, Junos and Aruba CX have direct switch paths in both directions
+between vendors. Check the exact Junos format. Do not insert an intermediate
+conversion through CX. Check router paths separately. Juniper SRX is a firewall
+and is not supported in either direction. If an SRX refusal names Junos, it
+still refers to the SRX firewall; Junos routers and switches remain supported.
+Never submit SRX input as a router or switch.
+
+Read the guided status for the exact pair in `guided_migration.pairs` from
+`get_account`, or in `feature_evidence.guided_state` from a `vendor_capability_lookup`
+feature check with `target_vendor` and `technology`. A supported conversion path
+can still have an unmeasured guided workflow. Keep `not_measured` distinct from a
+measured `needs_review`. Preserve every job warning and review hold, even
+on a previously measured path. When sources disagree on preview status
+or direction, report both sources and verify the scope before planning
+a cutover.
+
+### Reading feature support
+
+Use `vendor_capability_lookup` for the exact `feature`, source `vendor`,
+`target_vendor` and `technology` when available. Keep the direction, format
+and release in scope. Report three separate findings.
+
+1. **Path.** `pair.supported` answers whether the direction is offered. Preserve
+   refusals, preview limits and any
+   `feature_evidence.guided_state`.
+2. **Feature.** Check the returned match. For a specific feature, read
+   `supported` and `support_level` alongside `feature_evidence` when present.
+   Report its `scope`, `source_level` and `target_level`. Cite `ref` and
+   `revision` if returned. A positive rating describes platform capability.
+   Keep partial, workaround and deprecated ratings visible. Preserve explicit
+   refusals. Otherwise treat a null verdict, missing endpoint evidence or a
+   broader match as unknown for the requested pair.
+3. **Output.** Even a guided pass leaves translation unverified when
+   `output_verified` is null or absent. Preserve `review_required`. Check
+   authorized job output and identify what still needs an engineer's review.
+
+For an IOS-XE to Junos SET switch migration, check QinQ separately from VLANs.
+For Junos to IOS-XE routers, check BFD separately from BGP. For redistribution,
+verify the effective export filter against both allowed and excluded prefixes.
+
+### NAT and port translation
+
+For Check Point, FortiGate, PAN-OS and Cisco ASA, confirm each product's
+version, NAT mode and policy scope. Seek cited guidance for that context. Trace
+one flow before and after translation. For an inbound TCP mapping from
+`203.0.113.8:8443` to `192.0.2.8:443`, identify the destination address or
+object, service port and interfaces or zones matched by the NAT rule and by the
+security policy or ACL separately. Include source translation if present.
+Propose tests for the intended connection and a denied alternative. If the match
+stage is unclear, flag it for review and withhold the rule recommendation.
 
 ### IOS-XE destination selection
 
@@ -67,10 +113,15 @@ Collection format support and workflow transport support are separate. A
 connection that accepts uploaded file IDs can offer selected-device Check Point handoff and FMC
 snapshot ZIP conversion or prescan when the connected client/server supports
 that exact vendor, manifest and job type. Preserve the selected gateway/cluster
-or FMC domain/device/policy scope and required capture evidence. Do not extend
-this to arbitrary manager ZIPs, ZIP validation/optimization, or every guided
-operation. Inspect the completed prescan's catalog, applicability and approval
-contract before proceeding; transport support is not client qualification.
+or FMC domain/device/policy scope and required capture evidence. An FMC package
+(preview) can also be validated or optimized. A Panorama selected-device package
+(firewall role) can be prescanned, validated or optimized, not converted. Check
+Point handoff ZIPs can be prescanned or converted, not validated or optimized.
+Any other ZIP is refused for prescan, validate and optimize. The connected client
+and server must accept the package. Do not extend this to arbitrary manager ZIPs
+or every guided operation. Inspect the completed prescan's catalog,
+applicability and approval contract before proceeding; transport support is not
+client qualification.
 A direct ZIP conversion is not a guided pass. For native manager input, verify
 that the selected scope can actually be expressed by this job type's schema;
 never silently omit a requested device-group selector or widen to all.

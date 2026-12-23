@@ -1,8 +1,12 @@
 # NetConverter Network Migration
 
-Plan a firewall migration, identify missing evidence and review job findings.
-The plugin includes a pre-migration checklist, collection guidance and the NetConverter MCP workflow.
-The checklist and collection guidance can also be installed separately without a NetConverter account.
+Use the three included skills to plan and review a migration.
+
+- **Firewall Migration Readiness Checklist** helps you identify scope, evidence and cutover risks.
+- **Safe Network Configuration Collection** explains which read-only inputs to collect.
+- **Migration and Optimization with NetConverter MCP** helps you review supported paths, guidance and job findings after sign-in.
+
+The checklist and collection guide also work independently without an account.
 
 ## Get started
 

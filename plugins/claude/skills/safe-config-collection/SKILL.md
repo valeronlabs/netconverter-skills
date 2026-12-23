@@ -4,13 +4,13 @@ description: Plan authorized read-only collection of firewall, router or switch 
 license: Apache-2.0
 metadata:
   author: ValeronLabs LLC
-  version: "1.0.0"
+  version: "1.0.1"
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.15` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.16` (generated release identity).
 
-# Collect a scoped migration input
+# Safe Network Configuration Collection
 
 Establish vendor, model/software, firewall/router/switch role, standalone/managed
 identity and intended target. Read [collection references](references/collection.md).

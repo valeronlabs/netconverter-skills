@@ -4,13 +4,13 @@ description: Plan and operate NetConverter firewall, router and switch migration
 license: Apache-2.0
 metadata:
   author: ValeronLabs LLC
-  version: "1.0.0"
+  version: "1.0.5"
   website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.15` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.16` (generated release identity).
 
-# NetConverter customer workflow
+# Migration and Optimization with NetConverter MCP
 
 Use the tools actually exposed to this client. Read
 [tool reference](references/tool-reference.md),
@@ -142,6 +142,18 @@ For new validation or optimization jobs, use hosted `start_job` with a selected 
 where advertised; otherwise use an authorized web upload. Review the
 resulting job's bounded report and distinguish findings, proposed improvements
 and verified effects. A recommendation is not an applied change.
+
+For a switch optimization, page through `get_job_brief` with
+`focus=optimization` and the returned cursor. Read each finding's
+`switch_review` when present. Report its qualification and skipped fields.
+Cite a guide only when the finding returns its `fetch_id`. The server includes
+that ID only while the published guide matches the one recorded for the job.
+Open it with `fetch` when available. `fetch` returns no revision to compare, so
+do not claim you checked one. If there is no `fetch_id` or the fetch fails,
+withhold the citation. An unknown check or empty report cannot establish
+protection.
+Require traffic counters over a stated interval, units, model, release and
+topology before drawing performance conclusions.
 
 Analysis jobs do not imply an editable decision document, YAML mutation API or
 converted target. Use decision reads/writes only where implemented for that job
@@ -305,6 +317,13 @@ routing and manager inheritance gaps must remain visible.
 
 ## Knowledge questions
 
+For switch migrations, check the source, target and device role against
+each citation, even for a strong answer. Separate administrator login from
+port authentication. When a management listener is withheld, keep a recovery
+console, review the service and routing instance, inspect actual filter
+attachments and test permitted and denied clients before cutover. A global
+SSH setting cannot prove confinement to the management network.
+
 For a how-to, mapping or best-practice question, call hosted `migration_guide`
 first where the connection advertises it; no job is needed. Ask in words, bound it
 with the source vendor, target vendor and device type when known, and report its
@@ -315,6 +334,16 @@ customer identifiers and secrets out of queries. Cite returned authoritative ref
 as returned. Weak is partial evidence; none is no supporting answer. Do not fill
 a gap with an invented mapping. For the customer's actual job, use its evidence.
 
+If a tool returns `refusal_class=kb_unavailable`, tell the user retrieval
+failed and suggest retrying later. Leave coverage and support undecided.
+If the user already has a public reference and the connection offers `fetch`,
+use that exact reference within the same access scope. A successful fetch
+establishes only what that document says. Keep unresolved decisions on hold.
+
+For feature questions, read the [platform guidance](references/platforms.md).
+Separate conversion path, feature rating and verified job output. A supported
+path alone leaves the feature unknown. For NAT/PAT, check which addresses,
+ports and zones each security policy or ACL matches before recommending a rule.
 
 When combining delegated results, preserve each result's project/job scope.
 Missing inputs in an account-independent planning exercise do not establish that
