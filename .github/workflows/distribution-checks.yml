@@ -1,0 +1,57 @@
+# Checks the published files. Read-only: it never writes to the repository.
+name: Distribution checks
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  distribution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install the pinned checker dependencies
+        run: >-
+          python -m pip install --only-binary=:all: --require-hashes
+          -r .github/requirements-checks.txt
+      # The archives are release downloads, not files in this repository. A version that
+      # is pushed before its release has none yet; the release event then checks them.
+      - name: Download the release archives of this version
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          tag="v$(jq -er .version release-manifest.json)"
+          if [ "$EVENT" = release ] && [ "$RELEASE_TAG" != "$tag" ]; then
+            echo "::error::release tag and release-manifest.json version differ"
+            exit 1
+          fi
+          if gh release view "$tag" --json tagName >/dev/null 2>"$RUNNER_TEMP/release.err"; then
+            gh release download "$tag" --dir "$RUNNER_TEMP/assets"
+            echo "assets=$RUNNER_TEMP/assets" >>"$GITHUB_OUTPUT"
+          elif [ "$EVENT" != release ] && grep -q 'release not found' "$RUNNER_TEMP/release.err"; then
+            echo "::warning::This version has no published release yet: archives and their hashes were NOT CHECKED."
+          else
+            cat "$RUNNER_TEMP/release.err" >&2
+            exit 1
+          fi
+      # --accept-openai-signin: OpenAI requires its sign-in settings on the server entry of
+      # mcp.json, which the Agent Plugins schema that file declares does not allow. The flag
+      # accepts that one exact object, in the OpenAI package only, and prints a warning.
+      # Remove the flag to make it an error.
+      - name: Check schemas, versions, skills, links, secrets, hashes and archives
+        env:
+          ASSETS: ${{ steps.release.outputs.assets }}
+        run: python .github/scripts/check_distribution.py --accept-openai-signin ${ASSETS:+--assets "$ASSETS"}
