@@ -9,6 +9,6 @@ input support and limits. Neither listing proves that a file is a supported
 configuration. Keep local discovery and server discovery distinct; connecting the
 hosted service alone does not give it access to a customer's Mac folder.
 
-## Reports and downloads
+## Reports and files
 
-Keep the selected job and revision bound to the request. Use the authenticated NetConverter web app for authorized downloads. Never invent links, return whole files in chat or repeat a job to recover an artifact.
+Keep the selected job and revision bound to the request. Use the authenticated NetConverter web app to get authorized files. Never invent links, return whole files in chat or repeat a job to recover an artifact.

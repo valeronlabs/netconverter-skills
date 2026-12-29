@@ -1,6 +1,6 @@
 # Platform, role and format routing
 
-Read the current [published support contract](https://netconverter.ai/docs/supported-vendors.html)
+Read the current support contract published on the NetConverter website
 and the credential's live capabilities. Preserve disagreements as findings.
 Record the device role, known model/software version, source format and selected
 scope separately. A format token or recognized vendor does not prove a hardware
@@ -13,7 +13,7 @@ model, firmware release, supported feature set or effective inherited policy.
 | FortiGate firewall | `fortinet`, scoped FortiOS backup | Preserve VDOM; FortiManager is a collection/manager context |
 | Palo Alto firewall | `palo_alto_set` or `palo_alto_xml` | Test SET and XML independently |
 | Panorama firewall | `palo_alto_panorama`, selected scope | Preserve serial/VSYS, device group, inherited Shared policy/objects and templates |
-| Check Point firewall | `check_point`, selected gateway/cluster handoff ZIP | Source only; policy packages/layers/install targets and Gaia captures matter |
+| Check Point firewall | `check_point`, selected gateway/cluster handoff ZIP | Source only; policy packages/layers/assigned gateways and Gaia captures matter |
 | IOS-XE router | `cisco_ios_xe_router` | Router only |
 | Junos router | `juniper_junos_router` (hierarchical) or `juniper_set_router` | Router only; preserve routing instances |
 | IOS-XE switch | `cisco_ios_xe_switch` | Switch only |
@@ -81,7 +81,7 @@ When the connected server exposes it, use `vendor_capability_lookup` with
 and the matching destination's `target_profiles` entries. Match both
 `target_model` and `target_version` to the user's intended deployment.
 If the destination is unknown, a prescan can proceed and conversion waits for
-the selection. If an installed client lacks the required fields, use an
+the selection. If a client lacks the required fields, use an
 available guided workflow or the portal with the user's agreement.
 
 For guided work, inspect the prescan's `list_operations` result. When offered,

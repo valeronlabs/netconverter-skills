@@ -5,18 +5,17 @@ license: Apache-2.0
 metadata:
   author: ValeronLabs LLC
   version: "1.0.1"
-  website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.17` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.18` (generated release identity).
 
 # Safe Network Configuration Collection
 
 Establish vendor, model/software, firewall/router/switch role, standalone/managed
 identity and intended target. Read [collection references](references/collection.md).
-Use a released collector from
-https://github.com/valeronlabs/netconverter-collectors/releases,
-with its own pinned version and instructions. This skill does not install or
+Use a released collector from the releases of the
+`valeronlabs/netconverter-collectors` repository on GitHub,
+with its own pinned version and instructions. This skill does not set up or
 execute a collector without authorization and does not supply credentials.
 
 1. Confirm authorized devices and read-only collection scope. Preserve the

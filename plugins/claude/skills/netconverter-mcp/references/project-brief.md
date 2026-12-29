@@ -80,7 +80,7 @@ justify cleanup, and a source-to-target edge is not a traffic-equivalence result
 Keep full configurations, YAML/JSON decision documents, NCIR and complete report
 bodies out of the model. A structured document is not a summary because no YAML
 string is present. Use verified summaries, bounded decision views and file receipts.
-Downloading a source or output file does not authorize opening it in chat. Never
+Saving a source or output file does not authorize opening it in chat. Never
 reconstruct a bulk configuration or decision document inside the LLD.
 
 ## Compact LLD draft outline
@@ -96,7 +96,7 @@ project; the outline is not a request to generate configuration commands.
    document SHA used for the draft. If a conversion has already run, identify its
    job and its own effective-document hash when available; do not assign it the
    latest prescan revision or confuse document hashes with file byte hashes.
-   Reference downloaded artifacts by receipt. If a source receipt or applicable
+   Reference saved artifacts by receipt. If a source receipt or applicable
    decision binding is unavailable, label the draft preliminary/unbound and name
    the missing evidence. For analysis-only work, mark target/decision fields not
    applicable unless the job actually provides them; never invent those bindings.

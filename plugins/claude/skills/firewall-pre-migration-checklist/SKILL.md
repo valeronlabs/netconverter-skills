@@ -5,10 +5,9 @@ license: Apache-2.0
 metadata:
   author: ValeronLabs LLC
   version: "1.0.1"
-  website: https://netconverter.ai/
 ---
 
-Bundled package VERSION: `1.0.0-rc.17` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.18` (generated release identity).
 
 # Firewall Migration Readiness Checklist
 
@@ -20,7 +19,7 @@ Produce a concrete, vendor-pair checklist an engineer can complete before any co
 - This checklist covers Cisco ASA (source only), FMC-managed FTD, PAN-OS, FortiGate, and Check Point R80+ estates. Router and switch requests belong in the collection and MCP skills, not this firewall checklist.
 - The user wants a go/no-go style list before a maintenance window is booked.
 
-Do not use this skill to push configuration, to generate a production-ready target config, or to certify that a converted config is safe to install.
+Do not use this skill to push configuration, to generate a production-ready target config, or to certify that a converted config is safe to load on a device.
 
 ## Safety rules
 
@@ -37,13 +36,13 @@ If the source or target platform is not in the list above, or a pair has no sect
 - Say plainly that this checklist does not cover that platform or pair. Do not write pair-specific concept notes for it, and do not imply that any conversion tool supports it.
 - Mark that project **On hold** with the blocker "platform not covered by this checklist".
 - You may still offer the universal inventory as generic, vendor-neutral preparation, labelled as such.
-- For product support, point the user to the published supported-paths page without fetching it: https://netconverter.ai/docs/supported-vendors.html.
+- For product support, point the user to the supported-paths page on the NetConverter website, without fetching it.
 
 ## Procedure
 
 1. Confirm the firewall device role and pair: source vendor and OS family, target vendor and OS family, and whether the estate is standalone, HA, or manager-managed (FMC, Panorama, FortiManager, Check Point SmartConsole, or similar).
 2. Build the inventory in the [universal checklist](#universal-inventory) below. Mark each row Collected, Partial, Missing, or Not applicable.
-3. Open [references/vendor-pair-notes.md](references/vendor-pair-notes.md) and add the concept-mapping and gap questions for that pair.
+3. Open [the vendor-pair notes](references/vendor-pair-notes.md) and add the concept-mapping and gap questions for that pair.
 4. List decisions the target platform cannot infer from a config file alone (zone naming, interface mapping, address-object naming policy, log destinations, licensing, and management access).
 5. Produce a cutover planning summary with exactly one status per project, using the definitions below, and say why.
 
@@ -109,12 +108,14 @@ Always surface these as human decisions:
 
 ## Output template
 
-```text
-Pair:        <source> -> <target>
-Scope:       <devices / vsys / VDOMs>
-Status:      Plan-ready | Collection needed | On hold (named blockers)
+Use these headings and rows, in this order.
 
-Inventory (record each row as Collected / Partial / Missing / Not applicable, with evidence and owner)
+- **Pair:** *source* -> *target*
+- **Scope:** *devices / vsys / VDOMs*
+- **Status:** Plan-ready | Collection needed | On hold (named blockers)
+
+**Inventory (record each row as Collected / Partial / Missing / Not applicable, with evidence and owner)**
+
 - Interfaces and addressing
 - Zones or security-levels
 - Routing and VRFs
@@ -126,17 +127,19 @@ Inventory (record each row as Collected / Partial / Missing / Not applicable, wi
 - Logging, AAA, and management path
 - Licenses and feature flags (no key values)
 
-Concept gaps for this pair
-- <gap and the decision it requires>
+**Concept gaps for this pair**
 
-On hold or missing
-- <item, why it blocks, who can supply it>
+- *gap and the decision it requires*
 
-Cutover notes
+**On hold or missing**
+
+- *item, why it blocks, who can supply it*
+
+**Cutover notes**
+
 - Out-of-band management confirmed: yes/no
-- Rollback owner: <name>
+- Rollback owner: *name*
 - Lab or dry-run available: yes/no
-```
 
 ## What this does not do
 
@@ -147,4 +150,4 @@ Cutover notes
 
 ## Optional next step
 
-After the inventory is complete, a reviewed source config can be converted and validated with [NetConverter](https://netconverter.ai/) for [supported paths](https://netconverter.ai/docs/supported-vendors.html). Cisco ASA is a supported source, not a target. Results are drafts that need engineer review. Use the checklist gaps as the review agenda. Keep unsanitized production configs inside the user's trust boundary.
+After the inventory is complete, a reviewed source config can be converted and validated with NetConverter for supported paths. Cisco ASA is a supported source, not a target. Results are drafts that need engineer review. Use the checklist gaps as the review agenda. Keep unsanitized production configs inside the user's trust boundary.

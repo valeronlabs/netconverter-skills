@@ -94,7 +94,7 @@ revision with its handles and a stable key. It does not ask for a second
 queue confirmation. If the review becomes stale, it explains the changed binding
 and resolves a new review; it never substitutes a chat yes or omits the receipt.
 
-## 7. Download decisions without opening them in chat
+## 7. Save decisions without opening them in chat
 
 > **User:** Save the exact prescan decisions we reviewed and its source NCIR to
 > my workspace. Do not show the contents here.

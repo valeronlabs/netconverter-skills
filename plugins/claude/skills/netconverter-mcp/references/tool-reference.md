@@ -2,7 +2,7 @@
 
 The connected client's current tool schemas govern arguments. This is a task map,
 not a promise that every account exposes every tool. Public reference:
-https://netconverter.ai/docs/mcp-tools.html.
+the MCP tools page in the NetConverter documentation.
 The receipt, paging and explicit document-file workflows depend on your account,
 client version and server. Verify the live tools **and their fields** before calling;
 an old tool name alone does not establish the newer contract.
@@ -17,7 +17,7 @@ request greater access, or replace a required approval with chat consent.
 For an audit export, the administrator of a dedicated tenant asks NetConverter to
 issue an API key with the `read:audit` scope. The administrator then
 runs the request outside the assistant:
-`GET https://api.netconverter.ai/external/v1/audit/mcp-tool-calls` with `from` and
+`GET /external/v1/audit/mcp-tool-calls` over HTTPS on the API host of this plugin's connection, with `from` and
 `to` dates (YYYY-MM-DD, at most 92 days per request) and `format` set to `csv` or
 `json`. One reply holds 1,000 rows unless `limit` asks for up to 5,000. While a
 reply returns `data.next_after_id` (for CSV, the `X-Next-After-Id` response header),
@@ -37,7 +37,7 @@ contain user emails. The request window is not a retention promise.
 | Why this needs review | `why_needs_review` | Use first for review holds or what to fix first; follow its named evidence sections and preserve ledger versus legacy-match basis |
 | Cutover / MOP | hosted `get_mop` | Read-only conversion procedure; readiness and holds before push steps; preserve unsupported sections |
 | One rule's translation | hosted `explain_rule` | Required `rule` name or source line; disambiguate returned candidates; emitted lines require authorized content review |
-| Artifact inventory | hosted `list_artifacts` | Metadata/download paths only; rendered-on-download files may have no hash yet; do not invent one |
+| Artifact inventory | hosted `list_artifacts` | Metadata and file paths only; files rendered on request may have no hash yet; do not invent one |
 | Compare runs | hosted `diff_runs` | Explicit `job_a` and `job_b`; bounded configuration diff when authorized; preserve strict-view omissions and both engine identities |
 | Rerun a finished conversion | hosted `rerun_job` | Tenant-flagged write, only when exposed, enabled and explicitly authorized; new job using the current engine and stored inputs |
 | Reports | `get_report` | Explicit validation or optimization job id |
@@ -77,7 +77,7 @@ The hosted `start_prescan` entrypoint accepts an uploaded `file_id`, vendor pair
 text. Inspect the actual schema before use. Never infer support from a tool name.
 
 The skill's guided-decisions reference covers revision-bound reads and approval;
-its file-transfers reference covers authorized uploads and downloads in the web app.
+its file-transfers reference covers authorized uploads and file retrieval in the web app.
 
 ## Questions about decisions, facts and relationships
 
@@ -103,5 +103,5 @@ coverage cannot prove absence or safe deletion. Explain the bounded answer and
 the missing evidence. Backend graph use for another purpose does not create an
 exposed customer tool; disclose that gap rather than inventing database queries.
 
-Use the authenticated web app for full YAML, source NCIR, configurations or reports. Never return whole documents, credentials or raw database contents in chat. Download authorization does not itself authorize model inspection.
+Use the authenticated web app for full YAML, source NCIR, configurations or reports. Never return whole documents, credentials or raw database contents in chat. Authorization to save a file does not itself authorize model inspection.
 

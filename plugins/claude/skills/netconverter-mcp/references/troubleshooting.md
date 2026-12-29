@@ -2,7 +2,7 @@
 
 Phrase errors to the user plainly, keep credentials out of chat, and do not
 retry a refusal in a loop. Current details:
-https://netconverter.ai/docs/troubleshooting.html.
+the troubleshooting page in the NetConverter documentation.
 
 ## Connection and access
 
@@ -25,7 +25,7 @@ Keep the same connection and account.
   supported control, then rediscover once. Retain the existing job and revision;
   reconcile an uncertain write before retrying it. If ordinary submission is
   supported and portal review is disabled, finish choices and approval in chat,
-  then continue through `submit_conversion`, results and authorized web downloads. If policy is
+  then continue through `submit_conversion`, results and authorized files from the web app. If policy is
   unavailable, report service recovery; do not invent a missing tenant grant.
   Only an actual disabled/unsupported contract or unresolved compatibility gap
   warrants the supported editor/upgrade alternative. Never widen a view, change
@@ -47,7 +47,7 @@ Keep the same connection and account.
   reconcile the existing revision/job receipt; never repeat a proposal or queue
   new work merely to recover a client error. Report a missing callable as a
   client compatibility gap, without changing permissions or switching identity.
-- **Too many requests / daily budget reached.** Stop, tell the user, and resume
+- **Too many requests / daily budget reached.** Pause, tell the user, and resume
   later. Don't retry in a loop.
 - **Job not found.** Unknown, foreign and unselected jobs all look the same.
   Re-check with `list_jobs`; give `job_id` explicitly for non-conversion jobs.
@@ -80,13 +80,13 @@ Keep the same connection and account.
 - **`digest_truncated`, `truncated` or `data_quality` other than `full`.** Read
   the advertised sections/pages needed for the question, or disclose incomplete
   evidence. Missing warnings in a partial digest do not establish their absence.
-- **Evidence identifies another job.** Stop that result's use and retain the
+- **Evidence identifies another job.** Set that result aside and retain the
   mismatch. Reconcile the explicit request, returned binding and artifact
   provenance; do not substitute a similar earlier job or count its warnings.
 - **`NEEDS REVIEW` or `BLOCKED`.** A result, not an error. Use `get_evidence`,
   then the report.
-- **Unsupported vendor or path.** Say so and link
-  https://netconverter.ai/docs/supported-vendors.html. Never rename a file or
+- **Unsupported vendor or path.** Say so and name the
+  supported-paths page on the NetConverter website. Never rename a file or
   vendor to force detection.
 
 ## Asking for help

@@ -84,10 +84,12 @@ Use the selected-device NetConverter collector snapshot, not FTD CLI or a raw ma
 
 ## Authoritative references
 
-- [Cisco access control policy](https://secure.cisco.com/secure-firewall/docs/access-control-policy): rule handling, Monitor actions and defaults.
-- [PAN-OS NAT policy](https://docs.paloaltonetworks.com/ngfw/networking/nat/nat-policy-rules): first matching NAT rule and packet matching criteria.
-- [Check Point ordered and inline layers](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Ordered-Layers-and-Inline-Layers.htm): preserve layers and cleanup behavior.
-- [Check Point policy management](https://sc1.checkpoint.com/documents/R81/WebAdminGuides/EN/CP_R81_SecurityManagement_AdminGuide/Topics-SECMG/Managing-Policies.htm): preserve selected package and installation scope.
-- [FortiGate administration guide](https://docs.fortinet.com/document/fortigate/7.6.4/administration-guide): verify the NAT, VDOM, policy and HA behavior for the installed release.
+These are titles of vendor documents. Find each on that vendor's own documentation site.
+
+- Cisco access control policy: rule handling, Monitor actions and defaults.
+- PAN-OS NAT policy: first matching NAT rule and packet matching criteria.
+- Check Point ordered and inline layers: preserve layers and cleanup behavior.
+- Check Point policy management: preserve selected package and the gateways it is assigned to.
+- FortiGate administration guide: verify the NAT, VDOM, policy and HA behavior for the release in use.
 
 These references support planning questions, not a claim that NetConverter implements every feature. Confirm software versions before applying a vendor fact.

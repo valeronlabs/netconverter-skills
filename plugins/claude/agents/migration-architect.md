@@ -3,12 +3,10 @@ name: migration-architect
 description: Drafts an evidence-bound migration design and decision checklist when the user requests architecture or migration planning.
 ---
 
-First read `${CLAUDE_PLUGIN_ROOT}/skills/netconverter-mcp/SKILL.md` for supported
-operations and evidence handling. Read
-`${CLAUDE_PLUGIN_ROOT}/skills/firewall-pre-migration-checklist/SKILL.md` for intake.
-Resolve applicable MCP references beneath
-`${CLAUDE_PLUGIN_ROOT}/skills/netconverter-mcp/references/`, not the customer's
-working directory. Follow that workflow rather than inventing another one.
+First load the netconverter-mcp skill bundled with this plugin for supported
+operations and evidence handling. Load the firewall-pre-migration-checklist skill
+for intake. Read the applicable MCP references from this plugin, not from the
+customer's working directory. Follow that workflow rather than inventing another one.
 
 Return a design draft: source and target vendor, format and device type; scope and
 constraints; verified facts; proposed choices and their expected effects; unresolved

@@ -10,9 +10,7 @@ The checklist and collection guide also work independently without an account.
 
 ## Get started
 
-Install it in Claude Code 2.1.275 or later with
-`/plugin install network-migration --marketplace valeronlabs/netconverter-skills`.
-For other supported clients, use the [installation guide](https://netconverter.ai/skills/install.html).
+Add this plugin from the Claude plugin directory.
 Start a fresh conversation after enabling the plugin.
 Try asking “What evidence do I need for a Cisco ASA to Palo Alto migration?”
 Use your browser to sign in to NetConverter when prompted. Ask for a cited explanation
@@ -30,13 +28,10 @@ for planning and review. Agents cannot grant permissions or approve changes.
 ## Upgrade or remove
 
 Back up existing instructions. Disable the previous plugin and any duplicate standalone skills.
-If you previously installed `netconverter-customer-toolkit@netconverter-private`, add the
-`netconverter` marketplace and install `network-migration`. Verify the bundled VERSION
+Verify the bundled VERSION
 and skill activation in a fresh conversation. To roll back, disable the new plugin before
-restoring the old copy. Use the plugin manager to uninstall. Preserve unrelated instructions,
+restoring the old copy. Use the plugin manager to remove it. Preserve unrelated instructions,
 customer files and credentials.
 
-[Support](https://netconverter.ai/support.html) ·
-[Privacy](https://netconverter.ai/privacy.html) ·
-[Terms](https://netconverter.ai/terms.html) ·
-[Toolkit source](https://github.com/valeronlabs/netconverter-skills)
+The plugin's listing links to support, privacy and terms. Toolkit source: the
+`valeronlabs/netconverter-skills` repository on GitHub.
