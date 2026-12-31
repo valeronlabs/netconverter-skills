@@ -7,7 +7,7 @@ metadata:
   version: "1.0.1"
 ---
 
-Bundled package VERSION: `1.0.0-rc.18` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.19` (generated release identity).
 
 # Firewall Migration Readiness Checklist
 

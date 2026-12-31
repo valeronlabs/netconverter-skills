@@ -17,6 +17,12 @@ https://netconverter.ai/docs/troubleshooting.html.
   record the exact connection used. Follow the client's official MCP guidance:
   https://code.claude.com/docs/en/mcp. For a genuinely unconfigured connection use
   https://netconverter.ai/mcp.html#connect, then verify its tool catalog.
+- **Account waiting for approval (`access_pending`, `no_tenant`).** Nothing
+  answers over hosted MCP, knowledge tools included, until NetConverter approves
+  the account. Tell the user it is waiting for approval and that signing in on
+  the NetConverter website shows its status. Stop; do not retry.
+- **API key refused (`mcp_api_key_disabled`).** Hosted MCP accepts sign-in
+  only. Ask the user to sign in; do not ask for or suggest a key.
 - **"MCP not enabled" / access not granted / 403.** The account has no MCP
   access, or the credential does not allow that operation. Only the user's
   NetConverter administrator can change this. Stop.

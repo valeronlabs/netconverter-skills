@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "NetConverter Network Migration",
         "shortDescription": "Plan and review migrations",
-        "longDescription": "Build a firewall migration checklist and identify missing evidence. Sign in to NetConverter for supported knowledge tools. With job access, review validation findings and propose mapping changes for approval. No changes are deployed to devices.",
+        "longDescription": "Build a firewall migration checklist and identify missing evidence. Sign in with an approved NetConverter account for supported knowledge tools. With job access, review validation findings and propose mapping changes for approval. No changes are deployed to devices.",
         "developerName": "ValeronLabs LLC",
         "category": "Productivity",
         "capabilities": [
@@ -34,5 +34,5 @@
       }
     }
   },
-  "version": "1.0.0-rc.18"
+  "version": "1.0.0-rc.19"
 }

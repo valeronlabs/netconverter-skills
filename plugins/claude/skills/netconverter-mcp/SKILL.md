@@ -7,7 +7,7 @@ metadata:
   version: "1.0.5"
 ---
 
-Bundled package VERSION: `1.0.0-rc.18` (generated release identity).
+Bundled package VERSION: `1.0.0-rc.19` (generated release identity).
 
 # Migration and Optimization with NetConverter MCP
 
@@ -75,6 +75,13 @@ within their own scope and offline boundaries; unavailable MCP features do not
 block that preparation. An LLD (low-level design) is an assistant-authored draft
 from scoped facts and evidence, not a new backend endpoint, deployable configuration
 or approval. Mark unresolved facts and manual work instead of inventing support.
+
+The hosted NetConverter tools, knowledge tools included, answer only after
+NetConverter has approved the user's account; from then on they work with no
+other step. When a call is refused with `access_pending` or `no_tenant`, tell the
+user the account is waiting for approval and that signing in on the NetConverter
+website shows its status. Do not retry. Hosted MCP accepts sign-in only: an API
+key is refused there (`mcp_api_key_disabled`), so never suggest one for it.
 
 ## Establish identity and discover backend capability
 
@@ -324,7 +331,8 @@ attachments and test permitted and denied clients before cutover. A global
 SSH setting cannot prove confinement to the management network.
 
 For a how-to, mapping or best-practice question, call hosted `migration_guide`
-first where the connection advertises it; no job is needed. Ask in words, bound it
+first where the connection advertises it; no job is needed, only an approved
+account. Ask in words, bound it
 with the source vendor, target vendor and device type when known, and report its
 `not_covered` list as returned. To find documents or explain one feature, or where
 `migration_guide` is absent, use `kb_search`, then `kb_explain` or

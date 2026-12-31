@@ -8,7 +8,9 @@ the troubleshooting page in the NetConverter documentation.
 
 Check whether the bundled NetConverter connection is enabled in Claude.
 Use Claude’s OAuth sign-in only when authentication is required. Never read
-local secrets or request them in chat. For a refusal, stop and ask the user
+local secrets or request them in chat. Nothing answers until NetConverter has
+approved the account: when a refusal says the account is waiting for approval,
+tell the user so and do not retry. For any other refusal, stop and ask the user
 to verify the selected organization and access with their administrator.
 Keep the same connection and account.
 
